@@ -1,0 +1,75 @@
+format: 1
+slug: short-term-reversal
+title: Short-term reversal
+family: cross-section-rules
+question: Do last month's worst pool ETFs beat the rest next month?
+method:
+- At each month-end buy the five liquid pool ETFs with the worst last-month return; hold a month.
+- 'Mean monthly return after charges against 1,000 random choices of five eligible ETFs (seed 2026): the
+  share of random choices at least as good.'
+data: Pool ETF daily candles from 2016.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.922 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: -0.24%
+  note: mean period return after charges minus the random choices' mean
+- label: p (this test alone)
+  value: '0.922'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: +0.04%
+  note: the same effect in the first half
+- label: 2021 on
+  value: -0.43%
+  note: the same effect in the second half
+- label: Sample
+  value: '117'
+  note: return per period
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- cross-section
+- reversal
+- recipe
+test:
+  statistic: mean period return after charges minus the random choices' mean
+  unit: return per period
+  effect: -0.002350912962963518
+  p_value: 0.922077922077922
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: 0.00043898297486686614
+  second_half: -0.004291710137106391
+  n: 117
+  cost: 0.0023794000000000003
+  trades: true
+tables:
+  placement:
+    columns:
+    - Random choices (mean monthly return after charges)
+    - Value
+    rows:
+    - - This rule
+      - +0.64%
+    - - 5th percentile
+      - +0.60%
+    - - 25th percentile
+      - +0.76%
+    - - 50th percentile
+      - +0.87%
+    - - 75th percentile
+      - +0.98%
+    - - 95th percentile
+      - +1.16%
+notes:
+- Buys the five liquid pool ETFs with the worst last-month return, holds a month.
+- Bought at the close after the month-end, as every data-dependent rule is.
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

@@ -1,0 +1,41 @@
+format: 1
+slug: option-s5-weekly-strangle
+title: Weekly strangle (adapted to end of day)
+family: option-rules
+question: Does a weekly NIFTY strangle, adapted from a catalogue rule to end-of-day data, make money?
+method:
+- Each week, sell the out-of-the-money call and put priced nearest 0.1% of the index (a price stand-in
+  for a 5-delta strangle); exit if the loss reaches 300% of the credit, otherwise hold to expiry.
+- 'An adaptation, not a replication: no Greeks or implied volatility are stored.'
+- 'Pre-registered on 2026-11-09: every entry and exit at the day''s settlement price; stops are checked
+  on daily settles only, so every tail figure is a lower bound.'
+- Brokerage, taxes, exchange charges, stamp duty, GST and slippage are charged; margin is not modelled,
+  so results are percent of the index level, not return on capital.
+- Supported only if, in both halves, the net total is above zero, drawdown is at most half the total,
+  the total beats the controls' 95th percentile and the worst trade is at most 8 times the average win.
+- 'Controls: 1,000 replays with each entry moved a few days (plus or minus 5; plus or minus 2 for the
+  weekly rule).'
+data: End-of-day NIFTY futures and options from the exchange, 2015-01-01 to 2026-11-06 (2,924 trading
+  days), split into trades entered in 2015-2020 and 2021-2026.
+ran_on: '2026-11-09'
+verdict: no-edge
+verdict_text: No. Won 82% of trades, but the average win was 0.19% against a worst trade of -4.5%, and
+  it lost money in the first half (-3.6%).
+metrics:
+- label: Net total, 2015-2020 / 2021-2026
+  value: -3.6% / +11.3% of the index level
+- label: Win rate
+  value: 82%
+- label: Worst trade / worst month
+  value: -4.5% / -5.0%
+- label: Maximum drawdown, 2015-2020 / 2021-2026
+  value: 8.1% / 5.8%
+- label: Random timings' 95th percentile, 2015-2020 / 2021-2026
+  value: 8.7% / 17.5%
+- label: Average win over average loss
+  value: '0.26'
+tags:
+- options
+- short premium
+- weekly
+- NIFTY

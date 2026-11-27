@@ -1,0 +1,55 @@
+format: 1
+slug: day-after-a-holiday
+title: The day after a holiday
+family: calendar-and-event-effects
+question: Does the Nifty 50 ETF earn more or less on the first trading day after a market holiday?
+method:
+- The trading day that follows a weekday with no candle in any pool ETF.
+- Mean daily return of those days against the mask rotated by random shifts, two-sided.
+data: NIFTYBEES daily closes and the pool's trading calendar.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.100 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: -12.9 bp
+  note: mean return of the rule's days minus the other days
+- label: p (this test alone)
+  value: '0.100'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: -16.8 bp
+  note: the same effect in the first half
+- label: 2021 on
+  value: -9.8 bp
+  note: the same effect in the second half
+- label: Sample
+  value: '149'
+  note: return per day
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- calendar
+- nifty
+- recipe
+test:
+  statistic: mean return of the rule's days minus the other days
+  unit: return per day
+  effect: -0.001291714542014319
+  p_value: 0.09969003099690031
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: -0.0016752962379751176
+  second_half: -0.0009765467584312516
+  n: 149
+  cost: 0.0023794000000000003
+  trades: true
+notes:
+- A holiday is a weekday on which no pool ETF has a candle; a day the data is missing would count as one.
+provenance:
+  code_hash: 57b304ee322121dce73e03bcb2cad311ea129df8f923764407d7338eb6b9aa3e
+  data_hash: 1237b898c2514868c17eceaf0d078153118b99c2d1263d9ed7d13abad468747c
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 011d6db0f8702f1e034dc08ae8d479be0b41946a398b0f524432c3e5b9bf11ea

@@ -1,0 +1,38 @@
+format: 1
+slug: futures-f1-exponential-trend
+title: 16/64-day exponential trend, always in the market
+family: option-rules
+question: Does a 16/64-day trend rule on NIFTY futures make money after costs?
+method:
+- Hold one NIFTY futures unit long when the 16-day exponential average is above the 64-day one and short
+  when below; always in the market, rolling at each expiry.
+- Signals traded at the next day's settle; controls rotate the rule's own position series 1,000 times.
+- 'Pre-registered on 2026-11-09: every entry and exit at the day''s settlement price; stops are checked
+  on daily settles only, so every tail figure is a lower bound.'
+- Brokerage, taxes, exchange charges, stamp duty, GST and slippage are charged; margin is not modelled,
+  so results are percent of the index level, not return on capital.
+- Supported only if, in both halves, the net total is above zero, drawdown is at most half the total,
+  the total beats the controls' 95th percentile and the worst trade is at most 8 times the average win.
+data: End-of-day NIFTY futures and options from the exchange, 2015-01-01 to 2026-11-06 (2,924 trading
+  days), split into trades entered in 2015-2020 and 2021-2026.
+ran_on: '2026-11-09'
+verdict: no-edge
+verdict_text: No. +61.1% then +10.6%, but with drawdowns of 34.5% and 23.8% (above half the total) and
+  below the controls' 95th percentile in both halves.
+metrics:
+- label: Net total, 2015-2020 / 2021-2026
+  value: +61.1% / +10.6% of the index level
+- label: Win rate
+  value: 40%
+- label: Worst trade / worst month
+  value: -4.6% / -14.4%
+- label: Maximum drawdown, 2015-2020 / 2021-2026
+  value: 34.5% / 23.8%
+- label: Random timings' 95th percentile, 2015-2020 / 2021-2026
+  value: 80.2% / 50.8%
+- label: Control p-values, 2015-2020 / 2021-2026
+  value: 0.093 / 0.37
+tags:
+- futures
+- trend
+- NIFTY

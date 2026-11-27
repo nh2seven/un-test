@@ -1,0 +1,131 @@
+format: 1
+slug: intraday-rv-har
+title: Does five-minute realised variance improve the HAR forecast?
+family: volatility-forecast
+question: Does a HAR model of the 21-day volatility on realised variance from five-minute returns forecast
+  better than the daily HAR?
+method:
+- The frozen forecast's walk-forward (from 2019-01-01, refit every 63 days, 21-day purge) on the ETFs
+  eligible on each day, the HAR on the daily features against a linear model on the 5-, 21- and 63-day
+  realised variance from cleaned five-minute returns (the same horizons); every forecaster on the same
+  rows.
+- QLIKE skill, and the one-sided p of a 2,000-draw moving-block bootstrap of the per-date loss differences
+  (blocks of 21, seed 0), with the skill in each half (split 2022-01-01); counted alone.
+data: The pool's daily candles, the fear index and the macro series for the frozen features, and the five-minute
+  candles from 2015.
+ran_on: '2026-11-24'
+verdict: no-edge
+verdict_text: 'No edge: p 1.0000 as a single test, not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: -51903.10%
+  note: QLIKE skill of the five-minute HAR over the daily HAR
+- label: p (this test alone)
+  value: '1.000'
+  note: the largest p of the step's comparisons
+- label: Before 2022
+  value: -287.86%
+  note: the least favourable comparison
+- label: 2022 on
+  value: -105996.86%
+  note: the least favourable comparison
+- label: ETFs
+  value: '83'
+  note: eligible on at least one scored day
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 1 tried together
+tags:
+- volatility
+- intraday
+- forecast
+- realised variance
+- recipe
+test:
+  statistic: QLIKE skill of the five-minute HAR over the daily HAR
+  unit: QLIKE skill
+  effect: -519.0310243939236
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 1
+  first_half: -2.878608543822633
+  second_half: -1059.9685575041015
+  n: 1673
+  cost: 0.0
+  trades: false
+tables:
+  Comparisons:
+    columns:
+    - Candidate
+    - Against
+    - Skill
+    - p
+    - Before 2022
+    - 2022 on
+    - Dates
+    rows:
+    - - HAR_RV5
+      - HAR
+      - -51903.10%
+      - '1.000'
+      - -287.86%
+      - -105996.86%
+      - 1673
+  QLIKE by year:
+    columns:
+    - Year
+    - EWMA
+    - HAR_RV5
+    - HAR
+    rows:
+    - - 2020
+      - '1.2471'
+      - '4.3456'
+      - '1.5090'
+    - - 2021
+      - '0.1796'
+      - '2.3496'
+      - '0.2251'
+    - - 2022
+      - '0.2602'
+      - '2.5671'
+      - '0.2862'
+    - - 2023
+      - '0.1694'
+      - '3.0298'
+      - '0.1937'
+    - - 2024
+      - '0.3839'
+      - '2.7758'
+      - '0.4032'
+    - - 2025
+      - '0.2379'
+      - '5.1580'
+      - '0.2688'
+    - - 2026
+      - '0.5088'
+      - '2104.4130'
+      - '0.5792'
+  QLIKE by forecaster:
+    columns:
+    - Forecaster
+    - QLIKE
+    rows:
+    - - EWMA
+      - '0.4218'
+    - - HAR_RV5
+      - '254.5405'
+    - - HAR
+      - '0.4895'
+notes:
+- 83 ETFs, 65,504 ETF-days with every feature; 715 eligible ETF-days dropped for a missing feature.
+- 'Cleaning, over every five-minute bar read: 5,979 outside the session, 0 repeated, 18,910 with a non-positive
+  price, 1,135,428 in days with too few bars, 1,624,765 with no volume (return zero), 70 stale quotes
+  (return zero).'
+- Rows hash 56fc64c59e7dec09.
+provenance:
+  code_hash: 0040c3fdfd1c3ec3e88c8e4f807d6fbfdd27f2c7740ee22f101d9bf33a70ffe9
+  data_hash: 3e0ffe60508a7695fb7c18687648848d4eba9491eb1afb367d52edc2655275b7
+  first_day: '2015-01-01'
+  last_day: '2026-11-23'
+  registered_hash: 63c2fb2f2e2bb7b8a0bc8310670cb9662620921e3d7ce9f01ee9a9e0cb2acf60

@@ -1,0 +1,28 @@
+format: 1
+slug: option-rules-finnifty-midcpnifty
+title: Option rules on FINNIFTY and MIDCPNIFTY
+family: option-rules
+question: Do the straddle, spread, strangle and put-write work on smaller indices?
+method:
+- S1 to S4 on FINNIFTY (data from 2021-01) and MIDCPNIFTY (from 2022-01), as a robustness check only.
+- Their data begin after the first half ends, so only one half exists and no verdict is given.
+data: End-of-day FINNIFTY and MIDCPNIFTY futures and options to 2026-11-06.
+ran_on: '2026-11-09'
+verdict: descriptive
+verdict_text: 'No verdict: one half of data only. The straddle passed on MIDCPNIFTY, but on 18 trades
+  of an illiquid index; FINNIFTY''s straddle traded just twice.'
+metrics:
+- label: Straddle on MIDCPNIFTY
+  value: +18.9%, drawdown 3.2%, control p 0.004
+  note: 18 trades; passes all four criteria in the one half that exists.
+- label: Straddle on FINNIFTY
+  value: 2 trades
+  note: Its monthly strikes seldom trade 45 days out.
+- label: Put-write on FINNIFTY
+  value: +32.0%
+  note: Worst trade -13.0%.
+tags:
+- options
+- FINNIFTY
+- MIDCPNIFTY
+- robustness

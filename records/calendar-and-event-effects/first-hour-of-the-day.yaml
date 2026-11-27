@@ -1,0 +1,54 @@
+format: 1
+slug: first-hour-of-the-day
+title: The first hour of the day
+family: calendar-and-event-effects
+question: Does the first hour's move (09:30 to 10:15) predict the rest of the day?
+method:
+- The 09:30 to 10:15 return from the 15-minute candles against the return from 10:15 to the day's last
+  price.
+- Rank correlation of the two, circular-shift null (2,000 shifts, seed 2026).
+data: NIFTYBEES 15-minute candles.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.097 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: '+0.034'
+  note: rank correlation of the 09:30 to 10:15 return with the rest of the day
+- label: p (this test alone)
+  value: '0.097'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: '+0.020'
+  note: the same effect in the first half
+- label: 2021 on
+  value: '+0.043'
+  note: the same effect in the second half
+- label: Sample
+  value: 2,679
+  note: rank correlation
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- intraday
+- nifty
+- recipe
+test:
+  statistic: rank correlation of the 09:30 to 10:15 return with the rest of the day
+  unit: rank correlation
+  effect: 0.0335736231778599
+  p_value: 0.09695152423788106
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: 0.020128933522532096
+  second_half: 0.04292656501262902
+  n: 2679
+  cost: 0.0
+  trades: false
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

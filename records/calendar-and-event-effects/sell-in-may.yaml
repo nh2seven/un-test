@@ -1,0 +1,54 @@
+format: 1
+slug: sell-in-may
+title: Sell in May
+family: calendar-and-event-effects
+question: Does the Nifty 50 ETF earn less from May to October than from November to April?
+method:
+- The six months from May to October against November to April.
+- Mean daily return difference against the same six-month mask rotated by random shifts, two-sided.
+data: NIFTYBEES daily closes from 2016.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.704 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: +2.3 bp
+  note: mean daily return May to October minus November to April
+- label: p (this test alone)
+  value: '0.704'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: +2.2 bp
+  note: the same effect in the first half
+- label: 2021 on
+  value: +2.4 bp
+  note: the same effect in the second half
+- label: Sample
+  value: 1,380
+  note: return per day
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- calendar
+- seasonal
+- nifty
+- recipe
+test:
+  statistic: mean daily return May to October minus November to April
+  unit: return per day
+  effect: 0.0002278062959368468
+  p_value: 0.704029597040296
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: 0.0002178281946655938
+  second_half: 0.00023773929665263176
+  n: 1380
+  cost: 1.8884126984126987e-05
+  trades: true
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

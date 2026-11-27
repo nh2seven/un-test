@@ -1,0 +1,26 @@
+format: 1
+slug: strategy-results-by-half
+title: Strategies split into two halves
+family: strategy-backtests
+question: Do the strategies' results hold up in both 2015-2020 and 2021-2026?
+method:
+- The same strategies under the gross rule, at 5 and 10 parts, split at the end of 2020.
+- Compared with buy-and-hold of a Nifty 50 ETF in each half.
+data: The 79-ETF universe, 2015 to 2026, in two halves.
+verdict: mixed
+verdict_text: Results flipped with the period. The second-half gain was mostly mid- and small-cap and
+  thematic ETFs doing well, a property of the universe, so a Nifty 50 ETF alone is the wrong control.
+metrics:
+- label: Buy-and-hold, 2015-2020
+  value: 10.9% a year
+- label: Strategies in 2015-2020
+  value: all trailed it
+  note: Except one 5-part 52-week-low run.
+- label: Buy-and-hold, 2021-2026
+  value: 8.8% a year
+- label: Strategies in 2021-2026
+  value: all beat it, by up to eight points
+tags:
+- halves
+- robustness
+- regime

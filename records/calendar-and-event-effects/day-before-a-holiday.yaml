@@ -1,0 +1,56 @@
+format: 1
+slug: day-before-a-holiday
+title: The day before a holiday
+family: calendar-and-event-effects
+question: Does the Nifty 50 ETF earn more on the trading day before a market holiday?
+method:
+- A trading day followed by a weekday on which no pool ETF has a candle.
+- Mean daily return of those days against the mask rotated by random shifts, two-sided.
+data: NIFTYBEES daily closes and the pool's trading calendar.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.728 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: +2.6 bp
+  note: mean return of the rule's days minus the other days
+- label: p (this test alone)
+  value: '0.728'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: -0.4 bp
+  note: the same effect in the first half
+- label: 2021 on
+  value: +5.1 bp
+  note: the same effect in the second half
+- label: Sample
+  value: '149'
+  note: return per day
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- calendar
+- nifty
+- recipe
+test:
+  statistic: mean return of the rule's days minus the other days
+  unit: return per day
+  effect: 0.0002620692165400991
+  p_value: 0.7276272372762723
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: -3.879383990444663e-05
+  second_half: 0.0005095612635493924
+  n: 149
+  cost: 0.0023794000000000003
+  trades: true
+notes:
+- A holiday is a weekday on which no pool ETF has a candle, read from the stored candles; a day the data
+  is missing would count as one.
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

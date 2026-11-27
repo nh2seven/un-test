@@ -1,0 +1,29 @@
+format: 1
+slug: parked-strategy-ideas
+title: Other strategy ideas on the shelf
+family: strategy-backtests
+question: Do the strategy variants still on the shelf do better than the six that were tested?
+method:
+- Momentum at 63 and 252 days, and the course's first version (distance below the 20-day average) at five
+  ranks and at its own three, run over the whole pool on the regime studies' days against the 2,000 random-control
+  seeds, gross money rule, ten parts.
+- 'Bar fixed beforehand: p at most 0.0167 (0.05 over the three counting candidates) and above the control
+  median in both halves. The three-rank version has no stored control and is descriptive.'
+data: The equity pool, 2016-01-07 to 2026-11-17, split at the end of 2020.
+ran_on: '2026-11-18'
+verdict: no-edge
+verdict_text: None supported. Both momentum lookbacks finished at the bottom of the controls; the five-rank
+  distance below the average was level overall and was strong in the second half only.
+metrics:
+- label: Momentum, 3 and 12 months
+  value: 11.0% and 9.8% a year
+  note: The random-hold median was 13.6%; both sat at the 0th percentile.
+- label: Distance below the 20-day average, five ranks
+  value: 14.2% a year against 14.0%
+  note: First half 3.9 points below the median, second half 3.8 above (p 0.004).
+- label: Still parked
+  value: dual momentum against a liquid ETF; equal-weight rebalance; other pacing rules
+tags:
+- momentum
+- mean reversion
+- ideas

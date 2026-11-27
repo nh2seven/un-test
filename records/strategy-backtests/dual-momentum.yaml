@@ -1,0 +1,30 @@
+format: 1
+slug: dual-momentum
+title: Dual momentum
+family: strategy-backtests
+question: Does adding a second test, holding an ETF only while it is itself rising, make momentum safer
+  and better?
+method:
+- Momentum rotation as above, but an ETF is bought only if its own return is above zero and sold when
+  it turns negative.
+- In a falling market the strategy sits in cash, which earns nothing in the test.
+- Run at 1, 5, 10 and 50 parts (a part is a fixed-size slice of capital) under both money rules.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-22'
+verdict: no-edge
+verdict_text: No. Sitting out falling markets earned only 1.1% to 3.6% a year under the course's rules,
+  against 10.4% to 10.5% for holding; cash paid no interest in the test.
+metrics:
+- label: Yearly return, course money rules (1 / 5 / 10 / 50 parts)
+  value: 1.2% / 3.6% / 3.5% / 1.1%
+- label: Yearly return, no tax and all profit reinvested
+  value: 6.0% / 8.5% / 7.2% / 1.8%
+- label: Buy-and-hold of a Nifty 50 ETF
+  value: 10.4% to 10.5% a year
+- label: Interest on cash in the test
+  value: none
+tags:
+- momentum
+- absolute momentum
+- cash

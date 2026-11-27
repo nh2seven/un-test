@@ -1,0 +1,28 @@
+format: 1
+slug: regime-study-b-regime-selector
+title: Does picking the strategy by regime help?
+family: strategy-backtests
+question: If each day the capital sat in the strategy that had done best so far in the day's trend and
+  volatility state, would that beat chance and beat picking without regimes?
+method:
+- A walk-forward selector over eight arms and six states with a three-year burn-in, learning only from
+  returns already realised.
+- 'Two gates fixed beforehand: free switching, then 0.25% a switch; the selector must beat 1,000 shifted
+  choices, a no-regime comparator and the equal-weight hold in both halves.'
+data: The streams of the regime studies, evaluated from 2019-01-30 (1,930 days).
+ran_on: '2026-11-16'
+verdict: no-edge
+verdict_text: Failed both gates. The selector earned 10.1% a year against 15.0% for the equal-weight hold
+  and 16.8% for the no-regime comparator, and -0.6% once switching was charged.
+metrics:
+- label: Selector, gate 1 (free switching)
+  value: 10.1% a year
+  note: Equal-weight hold 15.0%; no-regime comparator 16.8%.
+- label: Selector, gate 2 (0.25% a switch)
+  value: -0.6% a year
+- label: Switches
+  value: '313'
+  note: The comparator made 77.
+tags:
+- regimes
+- selector

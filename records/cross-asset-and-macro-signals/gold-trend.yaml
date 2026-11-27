@@ -1,0 +1,86 @@
+format: 1
+slug: gold-trend
+title: Gold's trend
+family: cross-asset-and-macro-signals
+question: Does gold being above or below its 200-day average predict the Nifty 50 ETF's next 1, 5 and
+  20 days?
+method:
+- GOLDBEES close over its 200-day average, minus 1.
+- As the rupee's.
+data: GOLDBEES and NIFTYBEES closes.
+ran_on: '2026-11-19'
+verdict: mixed
+verdict_text: 'Mixed: p 0.012 on its own, but 0.252 after adjusting for the 28 tried together; the halves
+  do not agree, and it must also beat the charges.'
+metrics:
+- label: Effect
+  value: '-0.041'
+  note: rank correlation at 1 days (smallest Holm-adjusted p of 3 horizons)
+- label: p (this test alone)
+  value: '0.012'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: '+0.004'
+  note: the same effect in the first half
+- label: 2021 on
+  value: '-0.062'
+  note: the same effect in the second half
+- label: Sample
+  value: 2,492
+  note: rank correlation
+- label: p after the batch
+  value: '0.252'
+  note: Holm across 28 tried together
+tags:
+- cross-asset
+- signal
+- nifty
+- recipe
+test:
+  statistic: rank correlation at 1 days (smallest Holm-adjusted p of 3 horizons)
+  unit: rank correlation
+  effect: -0.04061175311586193
+  p_value: 0.01199400299850075
+  p_adjusted: 0.2518740629685157
+  batch_size: 28
+  first_half: 0.004444372197427211
+  second_half: -0.062466634495415375
+  n: 2492
+  cost: 0.0
+  trades: false
+tables:
+  horizons:
+    columns:
+    - Days ahead
+    - Rank correlation
+    - p
+    - Holm p
+    - 2016 to 2020
+    - 2021 on
+    rows:
+    - - 1
+      - '-0.041'
+      - '0.004'
+      - '0.012'
+      - '+0.004'
+      - '-0.062'
+    - - 5
+      - '-0.082'
+      - '0.008'
+      - '0.016'
+      - '-0.026'
+      - '-0.107'
+    - - 20
+      - '-0.071'
+      - '0.348'
+      - '0.348'
+      - '+0.028'
+      - '-0.105'
+notes:
+- Gold's close over its 200-day average. The signal is acted on one day later, as in the signal studies.
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

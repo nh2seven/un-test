@@ -1,0 +1,23 @@
+format: 1
+slug: regime-study-c-discovery-holdout
+title: Ten hypotheses found on the first half, tested on the second
+family: strategy-backtests
+question: Among a wide library of 22 market conditions, do the best first-half findings hold on the second
+  half, which the search never saw?
+method:
+- The ten best strategy-by-condition cells of the first half (to 2020-12-31) were written to a frozen
+  file with its hash, then each tested once on the second half, with a Holm adjustment over the ten.
+data: The same streams and the stored feature library, 22 tier-2 features.
+ran_on: '2026-11-16'
+verdict: mixed
+verdict_text: One of ten confirmed. The SMA crossover in mid-correlation markets (+8.0% excess, Holm p
+  0.01); the rest failed, and the second half is now spent.
+metrics:
+- label: Hypotheses confirmed
+  value: 1 of 10
+- label: The one confirmed
+  value: sma when the pool's average correlation is mid
+  note: 17 episodes, 70.6% won; a candidate for paper trading, not a finding.
+tags:
+- regimes
+- holdout

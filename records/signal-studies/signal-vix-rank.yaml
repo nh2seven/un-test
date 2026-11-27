@@ -1,0 +1,38 @@
+format: 1
+slug: signal-vix-rank
+title: VIX rank over the last year
+family: signal-studies
+question: Does where today's VIX sits among the last 252 closes predict the Nifty 50 ETF's next 1, 5 or
+  20 days?
+method:
+- A rank correlation between the signal on day D and the Nifty 50 ETF's return from the close of D+1 over
+  the next 1, 5 and 20 trading days.
+- 'Pre-registered on 2026-11-07: 10 signals at 3 horizons make 30 tests; each is checked against 2,000
+  circular shifts of the signal, which keep its own autocorrelation.'
+- Holm adjustment (a strict correction for running many tests); a test counts as supported only if it
+  also keeps its sign with p below 0.05 in both halves.
+- 'Signal: the share of the last 252 VIX closes at or below today''s close.'
+data: Daily closes of the Nifty 50 ETF (NIFTYBEES) and the exchange's India VIX, NIFTY option and participant-position
+  data, 2015-01-01 to 2026-11-06, split into 2015-2020 and 2021-2026.
+ran_on: '2026-11-07'
+verdict: no-edge
+verdict_text: No. The correlations were tiny (0.027 to 0.073), their intervals spanned zero and every
+  adjusted p-value was 1.0.
+metrics:
+- label: Correlation with next-day return
+  value: '0.027'
+  note: 95% interval -0.010 to 0.061.
+- label: Correlation with 5-day return
+  value: '0.055'
+  note: 95% interval -0.015 to 0.122.
+- label: Correlation with 20-day return
+  value: '0.073'
+  note: 95% interval -0.054 to 0.196.
+- label: Adjusted p-value (Holm), all horizons
+  value: '1.0000'
+- label: Tests supported
+  value: 0 of 3
+tags:
+- VIX
+- volatility
+- Study 1

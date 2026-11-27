@@ -1,0 +1,77 @@
+format: 1
+slug: volume-surge
+title: Volume surge across the pool
+family: cross-section-rules
+question: Do the pool ETFs with a surge in volume beat random ETFs next month?
+method:
+- At each month-end buy the five liquid pool ETFs with the highest ratio of 20-day average volume to their
+  one-year median; hold a month.
+- Mean monthly return after charges against 1,000 random choices of five eligible ETFs (seed 2026).
+data: Pool ETF daily candles and volumes from 2016.
+ran_on: '2026-11-19'
+verdict: mixed
+verdict_text: 'Mixed: p 0.010 on its own, but 0.230 after adjusting for the 28 tried together; one sign
+  in both halves, and it must also beat the charges.'
+metrics:
+- label: Effect
+  value: +0.41%
+  note: mean period return after charges minus the random choices' mean
+- label: p (this test alone)
+  value: '0.010'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: +0.02%
+  note: the same effect in the first half
+- label: 2021 on
+  value: +0.68%
+  note: the same effect in the second half
+- label: Sample
+  value: '117'
+  note: return per period
+- label: p after the batch
+  value: '0.230'
+  note: Holm across 28 tried together
+tags:
+- cross-section
+- volume
+- recipe
+test:
+  statistic: mean period return after charges minus the random choices' mean
+  unit: return per period
+  effect: 0.004075279966661682
+  p_value: 0.00999000999000999
+  p_adjusted: 0.22977022977022976
+  batch_size: 28
+  first_half: 0.00016980831050393292
+  second_half: 0.0067921298144235955
+  n: 117
+  cost: 0.0023794000000000003
+  trades: true
+tables:
+  placement:
+    columns:
+    - Random choices (mean monthly return after charges)
+    - Value
+    rows:
+    - - This rule
+      - +1.28%
+    - - 5th percentile
+      - +0.60%
+    - - 25th percentile
+      - +0.76%
+    - - 50th percentile
+      - +0.87%
+    - - 75th percentile
+      - +0.98%
+    - - 95th percentile
+      - +1.16%
+notes:
+- Buys the five liquid pool ETFs whose 20-day average volume is highest against their one-year median,
+  holds a month.
+- Volume is the stored daily volume; a surge can be an index event or a news day.
+provenance:
+  code_hash: 57b304ee322121dce73e03bcb2cad311ea129df8f923764407d7338eb6b9aa3e
+  data_hash: 1237b898c2514868c17eceaf0d078153118b99c2d1263d9ed7d13abad468747c
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 011d6db0f8702f1e034dc08ae8d479be0b41946a398b0f524432c3e5b9bf11ea

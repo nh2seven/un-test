@@ -1,0 +1,55 @@
+format: 1
+slug: intraday-momentum
+title: Intraday momentum
+family: calendar-and-event-effects
+question: Does the morning's move predict the last half hour of the day?
+method:
+- The return from the previous day's last price to the price at 10:00, against the return from 15:00 to
+  the day's last price.
+- Rank correlation of the two, circular-shift null (2,000 shifts, seed 2026).
+data: NIFTYBEES 15-minute candles.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.514 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: '-0.013'
+  note: rank correlation of the morning's move (to 10:00) with the last half hour
+- label: p (this test alone)
+  value: '0.514'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: '+0.003'
+  note: the same effect in the first half
+- label: 2021 on
+  value: '-0.026'
+  note: the same effect in the second half
+- label: Sample
+  value: 2,664
+  note: rank correlation
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- intraday
+- nifty
+- momentum
+- recipe
+test:
+  statistic: rank correlation of the morning's move (to 10:00) with the last half hour
+  unit: rank correlation
+  effect: -0.01269776050380908
+  p_value: 0.5142428785607196
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: 0.0030838446370686098
+  second_half: -0.02589097131370991
+  n: 2664
+  cost: 0.0
+  trades: false
+provenance:
+  code_hash: 57b304ee322121dce73e03bcb2cad311ea129df8f923764407d7338eb6b9aa3e
+  data_hash: 1237b898c2514868c17eceaf0d078153118b99c2d1263d9ed7d13abad468747c
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 011d6db0f8702f1e034dc08ae8d479be0b41946a398b0f524432c3e5b9bf11ea

@@ -1,0 +1,28 @@
+format: 1
+slug: trend-filter-walk-forward
+title: Is the trend filter's drawdown cut stable?
+family: risk
+question: Does the filter's drawdown cut hold up year after year, out of sample?
+method:
+- 'Anchored walk-forward: 504 training days, then 252 test days, rolled forward.'
+- Per fold, the filter's and holding's return and maximum drawdown on the test window.
+- 'Efficiency: the mean drawdown cut on test windows over its mean on training windows.'
+data: NIFTYBEES, GOLDBEES and the ten-ETF basket, each over its evaluation window.
+ran_on: '2026-11-07'
+verdict: no-edge
+verdict_text: 'No. The cut is not stable from year to year: in several test years the filter''s drawdown
+  was deeper than holding''s, and test cuts were well below training cuts.'
+metrics:
+- label: 'Test years with a deeper drawdown than holding: Nifty 50 ETF'
+  value: 3 of 8
+- label: 'Test years with a deeper drawdown than holding: gold'
+  value: 2 of 8
+- label: 'Test years with a deeper drawdown than holding: basket'
+  value: 2 of 7
+- label: Efficiency (Nifty 50 ETF / gold / basket)
+  value: 0.59 / 0.36 / 0.75
+  note: Near 1 means out of sample behaved like in sample.
+tags:
+- walk-forward
+- trend filter
+- robustness

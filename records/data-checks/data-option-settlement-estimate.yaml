@@ -1,0 +1,28 @@
+format: 1
+slug: data-option-settlement-estimate
+title: Estimated final settlement of old weekly options
+family: data-checks
+question: Is the put-call-parity estimate of an option's final settlement close enough to the published
+  figure?
+method:
+- Before February 2020 the file holds no usable final settlement for weekly expiries, so it is estimated
+  from put-call parity near the money.
+- The estimate was compared with the published value on the expiries since 2020-02, before any strategy
+  result was read.
+data: NIFTY and BANKNIFTY expiries since 2020-02 (353 and 273).
+ran_on: '2026-11-09'
+verdict: data-check
+verdict_text: 'Close enough: small beside the premiums it affects, and it touches only the weekly rule
+  in 2019. No leg was marked from a stale price.'
+metrics:
+- label: NIFTY error, 353 expiries
+  value: mean 7.2 points, 90th percentile 15.1, largest 64.5
+  note: About 0.04% of the index at worst.
+- label: BANKNIFTY error, 273 expiries
+  value: mean 20.3 points
+- label: Stale or missing option marks
+  value: 0 in every rule
+tags:
+- options
+- settlement
+- put-call parity

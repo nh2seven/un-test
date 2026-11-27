@@ -1,0 +1,39 @@
+format: 1
+slug: option-s4-put-write
+title: Monthly at-the-money put-write
+family: option-rules
+question: Does selling an at-the-money NIFTY put every month make money?
+method:
+- Each month, sell the at-the-money put right after the previous expiry and buy it back the day before
+  expiry; no stop and no target.
+- 'Pre-registered on 2026-11-09: every entry and exit at the day''s settlement price; stops are checked
+  on daily settles only, so every tail figure is a lower bound.'
+- Brokerage, taxes, exchange charges, stamp duty, GST and slippage are charged; margin is not modelled,
+  so results are percent of the index level, not return on capital.
+- Supported only if, in both halves, the net total is above zero, drawdown is at most half the total,
+  the total beats the controls' 95th percentile and the worst trade is at most 8 times the average win.
+- 'Controls: 1,000 replays with each entry moved a few days (plus or minus 5; plus or minus 2 for the
+  weekly rule).'
+data: End-of-day NIFTY futures and options from the exchange, 2015-01-01 to 2026-11-06 (2,924 trading
+  days), split into trades entered in 2015-2020 and 2021-2026.
+ran_on: '2026-11-09'
+verdict: no-edge
+verdict_text: No. Won 73% of trades, yet one cycle in March 2020 lost 23.2% of the index level against
+  a first-half total of 0.8%. A high win rate with a rare huge loss is not an edge.
+metrics:
+- label: Net total, 2015-2020 / 2021-2026
+  value: +0.8% / +19.3% of the index level
+- label: Win rate
+  value: 73%
+- label: Worst trade / worst month
+  value: -23.2% / -22.5%
+  note: 28 February to 25 March 2020.
+- label: Maximum drawdown, 2015-2020 / 2021-2026
+  value: 31.6% / 17.0%
+- label: Random timings' 95th percentile, 2015-2020 / 2021-2026
+  value: 17.5% / 25.3%
+tags:
+- options
+- short premium
+- put-write
+- NIFTY

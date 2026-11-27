@@ -1,0 +1,81 @@
+format: 1
+slug: weekly-reversal-liquid
+title: Weekly reversal among liquid ETFs
+family: cross-section-rules
+question: Do last week's worst liquid ETFs beat random liquid ETFs next week?
+method:
+- At each weekly rebalance, among the ETFs with a 20-day average traded value of at least ₹1 crore (at
+  least ten of them), buy the five with the worst return over the last five trading days; hold a week.
+- 'Mean weekly return after charges against 1,000 random choices of five liquid ETFs (seed 2026): the
+  share of random choices at least as good.'
+data: Pool ETF daily candles and volumes from 2016.
+ran_on: '2026-11-20'
+verdict: mixed
+verdict_text: 'Mixed: p 0.001 on its own, but 0.026 after adjusting for the 28 tried together; one sign
+  in both halves, and it must also beat the charges.'
+metrics:
+- label: Effect
+  value: +0.18%
+  note: mean period return after charges minus the random choices' mean
+- label: p (this test alone)
+  value: '0.001'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: +0.01%
+  note: the same effect in the first half
+- label: 2021 on
+  value: +0.21%
+  note: the same effect in the second half
+- label: Sample
+  value: '368'
+  note: return per period
+- label: p after the batch
+  value: '0.026'
+  note: Holm across 28 tried together
+tags:
+- cross-section
+- reversal
+- weekly
+- liquid
+- recipe
+test:
+  statistic: mean period return after charges minus the random choices' mean
+  unit: return per period
+  effect: 0.0017704401932201693
+  p_value: 0.000999000999000999
+  p_adjusted: 0.025974025974025976
+  batch_size: 28
+  first_half: 0.00012805789048453544
+  second_half: 0.002103210463709089
+  n: 368
+  cost: 0.0023794000000000003
+  trades: true
+tables:
+  placement:
+    columns:
+    - Random choices (mean weekly return after charges)
+    - Value
+    rows:
+    - - This rule
+      - +0.23%
+    - - 5th percentile
+      - -0.03%
+    - - 25th percentile
+      - +0.02%
+    - - 50th percentile
+      - +0.06%
+    - - 75th percentile
+      - +0.09%
+    - - 95th percentile
+      - +0.14%
+notes:
+- Buys the five liquid ETFs with the worst return over the last five trading days, holds a week; the controls
+  pick five liquid ETFs at random.
+- Liquid means a 20-day average traded value of at least ₹1 crore; weeks with fewer than ten liquid ETFs
+  are skipped. A round trip is charged every week.
+provenance:
+  code_hash: c8fa40e37223849eafc0ada90318931137494584da67be2004bbea38e2f10e4b
+  data_hash: 950e2898c7fa0c9c6b5bb67101bfef076c360b722178eeaed22b086f6e647bc5
+  first_day: '2015-01-01'
+  last_day: '2026-11-19'
+  registered_hash: cc7e26c81ec1b3fe30225ec7ef76031c18832ee5ffa98c54540639fe7c87711d

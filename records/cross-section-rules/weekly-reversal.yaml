@@ -1,0 +1,78 @@
+format: 1
+slug: weekly-reversal
+title: Weekly reversal
+family: cross-section-rules
+question: Do last week's worst pool ETFs beat the rest next week?
+method:
+- At each weekly rebalance buy the five liquid pool ETFs with the worst return over the last five trading
+  days; hold a week.
+- 'Mean weekly return after charges against 1,000 random choices of five eligible ETFs (seed 2026): the
+  share of random choices at least as good.'
+data: Pool ETF daily candles from 2016.
+ran_on: '2026-11-20'
+verdict: mixed
+verdict_text: 'Mixed: p 0.001 on its own, but 0.026 after adjusting for the 28 tried together; the halves
+  do not agree, and it must also beat the charges.'
+metrics:
+- label: Effect
+  value: +0.12%
+  note: mean period return after charges minus the random choices' mean
+- label: p (this test alone)
+  value: '0.001'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: -0.03%
+  note: the same effect in the first half
+- label: 2021 on
+  value: +0.21%
+  note: the same effect in the second half
+- label: Sample
+  value: '514'
+  note: return per period
+- label: p after the batch
+  value: '0.026'
+  note: Holm across 28 tried together
+tags:
+- cross-section
+- reversal
+- weekly
+- recipe
+test:
+  statistic: mean period return after charges minus the random choices' mean
+  unit: return per period
+  effect: 0.0011543528799049319
+  p_value: 0.000999000999000999
+  p_adjusted: 0.025974025974025976
+  batch_size: 28
+  first_half: -0.00028933742663472627
+  second_half: 0.00213568485297764
+  n: 514
+  cost: 0.0023794000000000003
+  trades: true
+tables:
+  placement:
+    columns:
+    - Random choices (mean weekly return after charges)
+    - Value
+    rows:
+    - - This rule
+      - +0.15%
+    - - 5th percentile
+      - -0.03%
+    - - 25th percentile
+      - +0.01%
+    - - 50th percentile
+      - +0.04%
+    - - 75th percentile
+      - +0.06%
+    - - 95th percentile
+      - +0.10%
+notes:
+- Buys the five liquid pool ETFs with the worst return over the last five trading days, holds a week.
+- A round trip is charged every week.
+provenance:
+  code_hash: c8fa40e37223849eafc0ada90318931137494584da67be2004bbea38e2f10e4b
+  data_hash: 950e2898c7fa0c9c6b5bb67101bfef076c360b722178eeaed22b086f6e647bc5
+  first_day: '2015-01-01'
+  last_day: '2026-11-19'
+  registered_hash: 011d6db0f8702f1e034dc08ae8d479be0b41946a398b0f524432c3e5b9bf11ea

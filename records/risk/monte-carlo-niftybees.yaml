@@ -1,0 +1,29 @@
+format: 1
+slug: monte-carlo-niftybees
+title: Monte Carlo fan chart of the Nifty 50 ETF
+family: risk
+question: What could ₹100,000 in the Nifty 50 ETF become over 5 years?
+method:
+- Block bootstrap of the ETF's daily returns, compounded into 5,000 simulated futures.
+- The chart shows the 5th to 95th, 25th to 75th and median percentile bands.
+data: Checked daily history of NIFTYBEES.
+verdict: descriptive
+verdict_text: A range if the future looks like the past; a strategy that picked ETFs at random would produce
+  a fan chart too. Costs and tax are not in it.
+metrics:
+- label: Start amount
+  value: ₹100,000
+- label: Horizon
+  value: 5 years
+- label: Simulated futures
+  value: 5,000
+- label: Median after 5 years
+  value: ₹165,217
+  note: Read off the chart's last point.
+- label: 5th to 95th percentile after 5 years
+  value: ₹88,907 to ₹279,031
+  note: Read off the chart's last point.
+tags:
+- Monte Carlo
+- fan chart
+- Nifty 50

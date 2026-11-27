@@ -1,0 +1,35 @@
+format: 1
+slug: low-52-week-proximity
+title: 52-week-low proximity
+family: strategy-backtests
+question: Does buying the ETFs trading closest to their 52-week low, and selling at a profit target, beat
+  holding or picking at random?
+method:
+- Rank ETFs by how far today's close sits above the lowest low of the last 252 trading days; the closest
+  ten are ranked for buying (the course's 2025 idea).
+- 'Traded through the same decision rules as RSI-rank: profit target, averaging in, one buy and one sell
+  a day. The course''s weekly buying is not reproduced.'
+- Run at 1, 5, 10 and 50 parts (a part is a fixed-size slice of capital) under both money rules, then
+  against random controls (20 seeds) over 2016-01-08 to 2026-10-21, also split into halves.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-22'
+verdict: mixed
+verdict_text: 'Looked best once, then flipped: top quarter of random picks at 5 parts but below every
+  pick at 10, and first in 2016-2020 but bottom quarter in 2021-2026. Not a reliable edge.'
+metrics:
+- label: Yearly return, course money rules (1 / 5 / 10 / 50 parts)
+  value: 5.9% / 8.4% / 7.3% / 4.5%
+- label: Yearly return, no tax and all profit reinvested
+  value: 8.8% / 14.0% / 10.8% / 6.8%
+- label: Against its random control
+  value: top quarter at 5 parts, below every seed at 10
+- label: By half
+  value: above every seed in 2016-2020, bottom quarter in 2021-2026
+- label: 5-part gross run against the equal-weight index
+  value: 14.1% against 14.0%
+  note: Below the index once taxed.
+tags:
+- 52-week low
+- mean reversion
+- course 2025 version

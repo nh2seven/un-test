@@ -1,0 +1,36 @@
+format: 1
+slug: trend-200-day
+title: 200-day trend following
+family: strategy-backtests
+question: Does holding each ETF only while it trades above its own 200-day average beat holding, or at
+  least avoid the big falls?
+method:
+- Buy an ETF whose close is above its 200-day average and sell when it falls below; each ETF is judged
+  only against itself.
+- Trades on its own signals under the daily buy and sell caps, with no profit target; also run with looser
+  caps.
+- Compared with random baskets held with no exits, in the full window and in halves.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-22'
+verdict: mixed
+verdict_text: No return edge, and it flipped between halves. It did cut the worst fall, but a later study
+  found that cut rests mostly on the 2020 crash and is not reliably better than random timing.
+metrics:
+- label: Yearly return, course money rules (1 / 5 / 10 / 50 parts)
+  value: 1.2% / 7.5% / 5.5% / 3.1%
+- label: Yearly return, no tax and all profit reinvested
+  value: 4.2% / 12.2% / 8.9% / 4.5%
+- label: Maximum drawdown, full history
+  value: roughly 15% to 25% against 36%
+  note: Buy-and-hold of a Nifty 50 ETF is the 36%.
+- label: Maximum drawdown, shared 2016-2026 window
+  value: about 12% to 25% against about 38%
+  note: The 38% is a random basket; cost one to four points of return a year.
+- label: Later check of the drawdown cut
+  value: one episode deep
+  note: The 200-day filter study found it not reliably better than random timing.
+tags:
+- trend
+- 200-day average
+- drawdown

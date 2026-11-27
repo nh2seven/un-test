@@ -1,0 +1,26 @@
+format: 1
+slug: option-studies-baselines
+title: 'Doing nothing: futures and ETF baselines'
+family: option-rules
+question: What did simply holding NIFTY futures, or the Nifty 50 ETF, earn over the same halves?
+method:
+- Buy-and-hold of the front-month NIFTY future, net of its roll costs.
+- The Nifty 50 ETF's price return over the same days, with no charges.
+data: NIFTY futures and NIFTYBEES, 2015-01-01 to 2026-11-06, in two halves.
+ran_on: '2026-11-09'
+verdict: baseline
+verdict_text: Context, not a rule. The gap between the future and the ETF is the carry the future embeds,
+  so a trend rule that is flat half the time faces a lower bar than the ETF.
+metrics:
+- label: Front-month future, 2015-2020 / 2021-2026
+  value: +36.0% / +26.2%
+  note: Net of roll costs.
+- label: Its maximum drawdown
+  value: 48.9% / 30.5%
+- label: Nifty 50 ETF price return
+  value: +65.4% / +69.4%
+  note: No charges.
+tags:
+- baseline
+- buy and hold
+- futures

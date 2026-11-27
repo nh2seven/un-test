@@ -1,0 +1,29 @@
+format: 1
+slug: data-provisional-closes
+title: Provisional closes in the stored candles
+family: data-checks
+question: Does an evening candle match what Kite and the exchange later report for the same day?
+method:
+- Stored candles compared with Kite's current ones for the 177 active ETFs on every session since 2026-09-01,
+  and with the exchange's official closes.
+- A dry run of the repair command over the last 400 days wrote nothing.
+data: The stored daily candles, Kite's historical endpoint and the exchange's cash-market prices.
+ran_on: '2026-11-10'
+verdict: data-check
+verdict_text: Evening candles carry the last traded price; Kite later serves the exchange's official close.
+  The daily fetch now re-reads the last 10 days and corrects them.
+metrics:
+- label: Sessions where stored and current candles differed
+  value: '5'
+  note: 2026-10-21, 22, 23, 11-06 and 11-09.
+- label: Closes that differed on those days
+  value: 69, 66, 70, 165 and 168 ETFs
+- label: Kite's later close within 0.05 of the exchange's
+  value: every case
+  note: The stored close was within 0.05 in only 24, 28, 22, 65 and 72.
+- label: Repair dry run
+  value: 564 candles in 177 ETFs
+tags:
+- candles
+- closes
+- Kite

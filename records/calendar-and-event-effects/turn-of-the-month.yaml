@@ -1,0 +1,55 @@
+format: 1
+slug: turn-of-the-month
+title: Turn of the month
+family: calendar-and-event-effects
+question: Does the Nifty 50 ETF earn more on the last trading day of a month and the first three of the
+  next?
+method:
+- The last trading day of each month and the first three of the next, four days in all.
+- Mean daily return of those days against random four-day blocks (the mask rotated by random shifts, 10,000
+  draws, seed 0), two-sided.
+data: NIFTYBEES daily closes from 2016.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.172 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: +6.2 bp
+  note: mean return of the rule's days minus the other days
+- label: p (this test alone)
+  value: '0.172'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: -1.9 bp
+  note: the same effect in the first half
+- label: 2021 on
+  value: +13.0 bp
+  note: the same effect in the second half
+- label: Sample
+  value: '524'
+  note: return per day
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- calendar
+- nifty
+- recipe
+test:
+  statistic: mean return of the rule's days minus the other days
+  unit: return per day
+  effect: 0.0006165074815964306
+  p_value: 0.1720827917208279
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: -0.00018929621526905859
+  second_half: 0.0012977799866590338
+  n: 524
+  cost: 0.0005948500000000001
+  trades: true
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

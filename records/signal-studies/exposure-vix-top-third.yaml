@@ -1,0 +1,37 @@
+format: 1
+slug: exposure-vix-top-third
+title: Hold only when the VIX is high
+family: signal-studies
+question: Would holding the Nifty 50 ETF only on days when the VIX is high have beaten holding it all
+  the time?
+method:
+- Hold the Nifty 50 ETF only while the signal is in its top third of the values seen so far (the cut points
+  use no future value); otherwise hold cash earning nothing.
+- Equity-delivery charges are paid on every entry and exit; the rule is compared with holding and with
+  1,000 circular shifts of its own position series.
+- Run only because the signal had the smallest unadjusted p-value; its signal and side were chosen on
+  the full sample, so the result is descriptive.
+- 'Signal: the VIX, at its 1-day horizon; top third.'
+data: NIFTYBEES and the India VIX, 2016-01-11 to 2026-11-06; the first 252 signal values are needed before
+  any position.
+ran_on: '2026-11-07'
+verdict: no-edge
+verdict_text: No. Being invested only 29% of the time earned 4.2% a year against 13.1% for holding, and
+  it did not reach the controls' 95th percentile.
+metrics:
+- label: Yearly return, rule against holding
+  value: 4.2% against 13.1%
+- label: Maximum drawdown, rule against holding
+  value: -34.6% against -36.3%
+- label: Time invested
+  value: 29%
+- label: Charges paid
+  value: 14% of a position
+  note: Over 120 switches.
+- label: Place among random timings (yearly return)
+  value: 85th percentile
+  note: A rule must be above the 95th to count.
+tags:
+- VIX
+- market timing
+- exposure

@@ -1,0 +1,41 @@
+format: 1
+slug: option-s3-strangle-14-days
+title: Monthly strangle at 14 days to expiry
+family: option-rules
+question: Does selling a NIFTY strangle two weeks before each monthly expiry make money?
+method:
+- About 14 days before expiry, sell the out-of-the-money call and put each priced nearest 10% of the at-the-money
+  straddle; exit if the loss reaches 150% of the credit, otherwise hold to expiry.
+- 'Pre-registered on 2026-11-09: every entry and exit at the day''s settlement price; stops are checked
+  on daily settles only, so every tail figure is a lower bound.'
+- Brokerage, taxes, exchange charges, stamp duty, GST and slippage are charged; margin is not modelled,
+  so results are percent of the index level, not return on capital.
+- Supported only if, in both halves, the net total is above zero, drawdown is at most half the total,
+  the total beats the controls' 95th percentile and the worst trade is at most 8 times the average win.
+- 'Controls: 1,000 replays with each entry moved a few days (plus or minus 5; plus or minus 2 for the
+  weekly rule).'
+data: End-of-day NIFTY futures and options from the exchange, 2015-01-01 to 2026-11-06 (2,924 trading
+  days), split into trades entered in 2015-2020 and 2021-2026.
+ran_on: '2026-11-09'
+verdict: no-edge
+verdict_text: No. Won 76% of trades, but drawdown exceeded half the total in both halves (more than all
+  of it in the first) and results sat below the controls.
+metrics:
+- label: Net total, 2015-2020 / 2021-2026
+  value: +5.1% / +6.5% of the index level
+- label: Win rate
+  value: 76%
+- label: Worst trade / worst month
+  value: -3.4% / -3.4%
+- label: Maximum drawdown, 2015-2020 / 2021-2026
+  value: 5.7% / 4.7%
+- label: Random timings' 95th percentile, 2015-2020 / 2021-2026
+  value: 12.8% / 11.7%
+- label: Average win over average loss
+  value: '0.42'
+  note: The 150% stop fired 22 times in 143 trades.
+tags:
+- options
+- short premium
+- strangle
+- NIFTY

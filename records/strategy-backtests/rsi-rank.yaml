@@ -1,0 +1,34 @@
+format: 1
+slug: rsi-rank
+title: RSI-rank rotation
+family: strategy-backtests
+question: Does buying the five ETFs with the lowest RSI each day, and selling at a fixed profit target,
+  beat simply holding a Nifty 50 ETF?
+method:
+- Each day, rank ETFs by Wilder's 14-day RSI (a 0 to 100 gauge of how sold-off an ETF is) and buy the
+  five lowest.
+- Sell at the 4.71% profit target; average in when a held ETF falls 3% below the last purchase price.
+- Run at 1, 5, 10 and 50 parts (a part is a fixed-size slice of capital), with fixed textbook parameters
+  chosen before running; fills at the next day's open.
+- 'Two money rules: the course''s (20% short-term tax plus 4% cess on every gain, half of each profit
+  withdrawn) and a gross one (no tax, everything reinvested).'
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-22'
+verdict: no-edge
+verdict_text: No. Under the course's tax rules it earned 2.9% to 7.0% a year against 10.4% to 10.5% for
+  holding; with no tax it only matched holding at 5 and 10 parts, with a bigger fall.
+metrics:
+- label: Yearly return, course money rules (1 / 5 / 10 / 50 parts)
+  value: 2.9% / 6.8% / 7.0% / 5.2%
+- label: Yearly return, no tax and all profit reinvested
+  value: 4.4% / 10.3% / 10.9% / 7.7%
+- label: Buy-and-hold of a Nifty 50 ETF
+  value: 10.4% to 10.5% a year
+- label: Share of capital invested at 50 parts
+  value: about 30% on average
+  note: Idle parts earn nothing in the simulation.
+tags:
+- RSI
+- mean reversion
+- rotation

@@ -21,10 +21,7 @@ One YAML file per experiment at `records/<family>/<slug>.yaml`. Fields marked "o
 | `verdict`      | string               | yes      | One of the verdicts below; never `not-run-yet`                                        |
 | `verdict_text` | string               | yes      | 1 to 240 characters                                                                   |
 | `metrics`      | list of metric       | yes      | 2 to 6                                                                                |
-| `report`       | string               | optional | The name of a longer report kept elsewhere                                            |
-| `doc`          | string               | yes      | The title of the design write-up kept elsewhere                                       |
 | `tags`         | list of strings      | yes      | At least one; none blank                                                              |
-| `chart`        | string               | optional | The name of a chart kept elsewhere                                                    |
 | `test`         | primary test         | optional | Pre-registered runs only                                                              |
 | `tables`       | map of name to table | optional | Pre-registered runs only; at least one when present                                   |
 | `notes`        | list of strings      | optional | Pre-registered runs only; at least one when present                                   |

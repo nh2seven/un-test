@@ -1,0 +1,31 @@
+format: 1
+slug: hand-picked-etf-universe
+title: The course's hand-picked ETF list
+family: strategy-backtests
+question: Does the course's hand-picked list of about 75 ETFs give different results from the automated,
+  volume-filtered list?
+method:
+- The six strategies run on the whole equity pool and on the hand-picked list over the same days (2016-01-07
+  to 2026-11-17), gross money rule, ten parts, each against its own 2,000 random-control seeds on that
+  list.
+- 'Bar fixed before the hand-picked streams were read: better on the list only if the excess over the
+  controls is higher there by 2 points a year in both halves and p is at most 0.0083.'
+data: The 75 symbols of the course's list file (an exchange market-watch snapshot of 2026-04-05); 62 had
+  stored equity candles, 13 did not (foreign-index ETFs and ETFs below the volume floor).
+ran_on: '2026-11-18'
+verdict: no-edge
+verdict_text: No. No strategy did better on the hand-picked list than on the pool by the bar, and picking
+  at random from the list earned the same as from the pool (13.5% against 13.6% a year).
+metrics:
+- label: ETFs matched
+  value: 62 of 75
+- label: Strategies better on the list
+  value: none of six
+- label: Random hold, median of seeds
+  value: 13.5% a year on the list, 13.6% on the pool
+- label: Largest excess over controls on the list
+  value: sma, +3.3% a year in the first half only
+  note: On the pool it was +0.9%; the second half was negative on both.
+tags:
+- universe
+- random controls

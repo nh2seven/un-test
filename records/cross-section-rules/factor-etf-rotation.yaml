@@ -1,0 +1,75 @@
+format: 1
+slug: factor-etf-rotation
+title: Factor ETF rotation
+family: cross-section-rules
+question: Does rotating into the factor ETF with the best recent return beat a random factor ETF?
+method:
+- At each month-end buy the factor ETF with the best six-month return; hold a month.
+- Mean monthly return after charges against a randomly chosen factor ETF, 1,000 draws.
+data: Pool ETF daily candles; the curated reference's FACTOR category.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.902 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: -0.24%
+  note: mean period return after charges minus the random choices' mean
+- label: p (this test alone)
+  value: '0.902'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: -0.46%
+  note: the same effect in the first half
+- label: 2021 on
+  value: -0.13%
+  note: the same effect in the second half
+- label: Sample
+  value: '102'
+  note: return per period
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- cross-section
+- factor
+- recipe
+test:
+  statistic: mean period return after charges minus the random choices' mean
+  unit: return per period
+  effect: -0.002393677046355773
+  p_value: 0.9020979020979021
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: -0.004613857754206408
+  second_half: -0.0013318514904272008
+  n: 102
+  cost: 0.0023794000000000003
+  trades: true
+tables:
+  placement:
+    columns:
+    - Random choices (mean monthly return after charges)
+    - Value
+    rows:
+    - - This rule
+      - +0.74%
+    - - 5th percentile
+      - +0.69%
+    - - 25th percentile
+      - +0.86%
+    - - 50th percentile
+      - +0.97%
+    - - 75th percentile
+      - +1.10%
+    - - 95th percentile
+      - +1.29%
+notes:
+- Buys the factor ETF with the best six-month return, holds a month; the controls pick one factor ETF
+  at random.
+- Dates with no eligible factor ETF are skipped; factor ETFs are young, so the sample is short.
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

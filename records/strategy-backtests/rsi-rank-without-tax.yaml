@@ -1,0 +1,33 @@
+format: 1
+slug: rsi-rank-without-tax
+title: RSI-rank without tax or withdrawals
+family: strategy-backtests
+question: How much of RSI-rank's shortfall against buy-and-hold is the tax and withdrawal rules, and how
+  much is the ranking signal?
+method:
+- Rerun RSI-rank with no tax and every profit reinvested.
+- Compare with the same strategy after tax and with buy-and-hold of a Nifty 50 ETF (no tax, always fully
+  invested).
+- The after-tax rule charges 20.8% short-term tax (20% plus 4% cess) on every gain and withdraws half
+  of each profit.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-21'
+verdict: no-edge
+verdict_text: Mostly tax. With none it matched holding at 5 and 10 parts but with a bigger drawdown, so
+  the ranking itself shows no edge; tax and withdrawals explain most of the shortfall.
+metrics:
+- label: Yearly return, no tax, all reinvested (5 / 10 / 50 parts)
+  value: 10.4% / 11.0% / 7.8%
+- label: Buy-and-hold of a Nifty 50 ETF
+  value: 10.5% a year
+- label: Maximum drawdown in those runs (5 / 10 / 50 parts)
+  value: 45% / 42% / 32%
+- label: Maximum drawdown of buy-and-hold
+  value: 36%
+- label: Same strategy after tax (5 / 10 / 50 parts)
+  value: 6.9% / 7.0% / 5.3%
+tags:
+- RSI
+- tax
+- gross vs taxed

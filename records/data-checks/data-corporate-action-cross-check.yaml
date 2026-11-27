@@ -1,0 +1,32 @@
+format: 1
+slug: data-corporate-action-cross-check
+title: Jumps in ETF candles against the exchange's corporate actions
+family: data-checks
+question: Are the jumps in the ETFs' stored candles explained by listed splits or bonuses?
+method:
+- Each level-shift or spike finding of the active ETFs was set beside the exchange's corporate-action
+  list and read against its cash-market closes under the same ISIN.
+data: Active ETFs' stored candles, after the cash-market price backfill.
+ran_on: '2026-11-12'
+verdict: data-check
+verdict_text: 'None of the nine jumps is a listed action: one unit split, two bad prints and five holes
+  in Kite''s history. The rule that an ETF''s usable history starts after its last break already copes.'
+metrics:
+- label: Jumps reported
+  value: '9'
+  note: None explained by a listed action.
+- label: Real unit split
+  value: '1'
+  note: MOM30IETF, 10-for-1, 2022-08-12.
+- label: Bad or mismatched prints
+  value: '2'
+  note: Both MIDSELIETF.
+- label: Holes of months to years in Kite's candles
+  value: '5'
+- label: Unresolved
+  value: '1'
+  note: GOLDETF, 2015-12-31.
+tags:
+- splits
+- corporate actions
+- candles

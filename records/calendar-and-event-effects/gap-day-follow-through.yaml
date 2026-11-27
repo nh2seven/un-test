@@ -1,0 +1,76 @@
+format: 1
+slug: gap-day-follow-through
+title: Gap days
+family: calendar-and-event-effects
+question: After a day on which the price at 09:30 is at least 1% away from the last price, does the rest
+  of the day continue or fill the gap?
+method:
+- Days on which the price at 09:30 (the close of the first 15-minute candle) is at least 1% below (and,
+  separately, above) the previous day's last price.
+- Return from 09:30 to the day's last price of the larger set against the mask rotated by random shifts,
+  two-sided; the other set is reported.
+data: NIFTYBEES 15-minute candles.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.065 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: +12.5 bp
+  note: return from 09:30 to the close on days that gap down minus other days
+- label: p (this test alone)
+  value: '0.065'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: +2.7 bp
+  note: the same effect in the first half
+- label: 2021 on
+  value: +22.5 bp
+  note: the same effect in the second half
+- label: Sample
+  value: '91'
+  note: return per day
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- event
+- nifty
+- gap
+- recipe
+test:
+  statistic: return from 09:30 to the close on days that gap down minus other days
+  unit: return per day
+  effect: 0.001245348190313008
+  p_value: 0.0653934606539346
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: 0.0002695133732945837
+  second_half: 0.0022498258082422253
+  n: 91
+  cost: 0.0023794000000000003
+  trades: true
+tables:
+  sets:
+    columns:
+    - Day set
+    - Days
+    - Effect
+    - p
+    rows:
+    - - gaps down
+      - 91
+      - +12.5 bp
+      - '0.065'
+    - - gaps up
+      - 70
+      - +31.9 bp
+      - '0.000'
+notes:
+- The price at 09:30 is the close of the first 15-minute candle, because the first print of the day is
+  unreliable in the stored candles.
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

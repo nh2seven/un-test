@@ -1,0 +1,29 @@
+format: 1
+slug: vix-put-call-buckets
+title: Returns after calm and fearful days
+family: signal-studies
+question: What did the Nifty 50 ETF earn over the next 5 and 20 days after calm and after fearful days,
+  by VIX level and by put-call ratio?
+method:
+- Forward 5- and 20-day returns grouped by VIX bucket (below 12; 12 to 15; 15 to 20; 20 to 25; 25 and
+  above) and by put-call-ratio third.
+- 'Descriptive only: overlapping windows make neighbouring rows dependent, and no test is run on this
+  table.'
+data: Daily closes of the Nifty 50 ETF (NIFTYBEES) and the exchange's India VIX, NIFTY option and participant-position
+  data, 2015-01-01 to 2026-11-06, split into 2015-2020 and 2021-2026.
+ran_on: '2026-11-07'
+verdict: descriptive
+verdict_text: Fear came before higher returns, but these are a few clustered episodes, 2020 above all,
+  counted many times; the formal test did not hold up in both halves. Not a usable signal.
+metrics:
+- label: 20-day return after a VIX of 25 or more (139 days)
+  value: mean 4.77%, 83% of days positive
+- label: 20-day return after a VIX below 20
+  value: mean 0.04% to 0.73%
+  note: Across the three buckets below 20.
+- label: 20-day return, top against bottom put-call third
+  value: mean 1.33% against 0.49%
+tags:
+- VIX
+- put-call ratio
+- descriptive

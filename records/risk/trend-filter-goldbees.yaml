@@ -1,0 +1,33 @@
+format: 1
+slug: trend-filter-goldbees
+title: 200-day trend filter on gold
+family: risk
+question: Does holding only while the price is above its 200-day average cut the maximum drawdown by at
+  least a third, lose no more than 2 points a year, and beat random timing, in both halves?
+method:
+- 'Pre-registered on 2026-11-07 as a risk overlay, not an edge claim: hold while the close is above its
+  200-day mean (decided after the close, traded at the next close), else cash at 0%.'
+- Equity-delivery charges on every switch; tax estimated on the full window at ₹1,00,000 and ₹10,00,000
+  invested.
+- 'Control: 1,000 circular shifts of the filter''s position series; all three bars must hold in both halves.'
+data: GOLDBEES (a gold ETF), 2015-10-26 to 2026-11-06; halves 2015-10-26 to 2020-12-31 and 2021-01-01
+  to 2026-11-06.
+ran_on: '2026-11-07'
+verdict: no-edge
+verdict_text: No. On gold it cut almost nothing (3%) in 2015-2020 and made the 2021-2026 fall slightly
+  deeper (-4%), while costing 2.3 to 3.6 points a year.
+metrics:
+- label: Drawdown cut, 2015-2020 / 2021-2026
+  value: 3% / -4%
+  note: A negative cut means the filter's fall was deeper.
+- label: Yearly return lost, 2015-2020 / 2021-2026
+  value: 3.6 / 2.3 points
+  note: At most 2 points allowed.
+- label: Random timings' 90th percentile cut
+  value: 9% / 32%
+- label: After tax, ₹1 lakh from October 2015
+  value: ₹327,856 with the filter, ₹442,673 held
+tags:
+- trend filter
+- drawdown
+- gold

@@ -1,0 +1,30 @@
+format: 1
+slug: benchmarks-nifty-and-equal-weight
+title: 'Benchmarks: Nifty 50 ETF and equal-weight index'
+family: strategy-backtests
+question: What does owning the market, or the whole ETF universe with no signal, earn over the same dates?
+method:
+- Buy-and-hold of the Nifty 50 ETF with the longest history, all capital in at the first open.
+- An equal-weight index of every ETF with a candle, rebalanced daily with no costs.
+- 'Taxed variant: tax by holding period, a ₹1.25 lakh yearly exemption, open positions taxed as if sold
+  on the last day, for strategies and benchmarks alike.'
+data: The 79-ETF universe, shared window 2016-01-08 to 2026-10-21, 5 parts.
+ran_on: '2026-10-22'
+verdict: baseline
+verdict_text: Reference points, not strategies. The equal-weight figure is flattered by today's survivors,
+  free daily rebalancing and a strong run for mid- and small-cap ETFs.
+metrics:
+- label: Nifty 50 ETF buy-and-hold, gross
+  value: 11.9% a year
+  note: Maximum drawdown 36%.
+- label: Equal-weight index, gross
+  value: 14.0% a year
+  note: Maximum drawdown 34%.
+- label: Nifty 50 ETF buy-and-hold, taxed
+  value: 11.9% a year
+- label: Equal-weight index, taxed
+  value: 13.8% a year
+tags:
+- benchmark
+- buy and hold
+- equal weight

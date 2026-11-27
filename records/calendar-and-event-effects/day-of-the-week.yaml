@@ -1,0 +1,73 @@
+format: 1
+slug: day-of-the-week
+title: Day of the week
+family: calendar-and-event-effects
+question: Does any weekday earn more or less than the other four?
+method:
+- Each weekday against the other four.
+- The largest absolute weekday difference against the same statistic with weekday labels permuted within
+  each week.
+data: NIFTYBEES daily closes from 2016.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 0.388 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: +7.6 bp
+  note: largest weekday difference (weekday 1)
+- label: p (this test alone)
+  value: '0.388'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: +7.9 bp
+  note: the same effect in the first half
+- label: 2021 on
+  value: +7.3 bp
+  note: the same effect in the second half
+- label: Sample
+  value: '537'
+  note: return per day
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- calendar
+- nifty
+- recipe
+test:
+  statistic: largest weekday difference (weekday 1)
+  unit: return per day
+  effect: 0.0007563851101991861
+  p_value: 0.38806119388061194
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: 0.0007861658147380653
+  second_half: 0.0007312487960566491
+  n: 537
+  cost: 0.0
+  trades: false
+tables:
+  weekdays:
+    columns:
+    - Weekday
+    - Mean return minus the other days
+    rows:
+    - - Monday
+      - -5.7 bp
+    - - Tuesday
+      - +7.6 bp
+    - - Wednesday
+      - +3.4 bp
+    - - Thursday
+      - -4.5 bp
+    - - Friday
+      - -0.2 bp
+notes:
+- The p is for the largest of the weekday differences, so the best of five is judged against what chance
+  gives the best of five.
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

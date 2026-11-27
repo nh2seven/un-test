@@ -1,0 +1,21 @@
+format: 1
+slug: looser-daily-pacing
+title: Looser daily buy and sell caps
+family: strategy-backtests
+question: Do the one-buy-and-one-sell-a-day caps hold the strategies back?
+method:
+- Rerun the six strategies with the daily caps loosened to five buys and five sells.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-22'
+verdict: no-edge
+verdict_text: No. Loosening the caps changed the results by about a point a year at most, so the pacing
+  rule is not what holds the strategies back.
+metrics:
+- label: Caps tried
+  value: five buys and five sells a day
+- label: Change in results
+  value: about a point at most
+tags:
+- pacing
+- sensitivity

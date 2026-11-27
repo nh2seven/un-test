@@ -1,0 +1,54 @@
+format: 1
+slug: midday-to-close
+title: Midday to the close
+family: calendar-and-event-effects
+question: Does the move from 10:15 to 15:00 predict the last stretch of the day, from 15:00 to the close?
+method:
+- The return from the 10:15 price to the 15:00 price against the return from the 15:00 price to the day's
+  last price.
+- Rank correlation of the two, circular-shift null (2,000 shifts, seed 2026).
+data: NIFTYBEES 15-minute candles.
+ran_on: '2026-11-20'
+verdict: no-edge
+verdict_text: 'No edge: p 0.614 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: '+0.010'
+  note: rank correlation of the 10:15 to 15:00 return with the return from 15:00 to the close
+- label: p (this test alone)
+  value: '0.614'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: '+0.054'
+  note: the same effect in the first half
+- label: 2021 on
+  value: '-0.035'
+  note: the same effect in the second half
+- label: Sample
+  value: 2,680
+  note: rank correlation
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- intraday
+- nifty
+- recipe
+test:
+  statistic: rank correlation of the 10:15 to 15:00 return with the return from 15:00 to the close
+  unit: rank correlation
+  effect: 0.009542419808587863
+  p_value: 0.6136931534232883
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: 0.05406065407632748
+  second_half: -0.034913455644188254
+  n: 2680
+  cost: 0.0
+  trades: false
+provenance:
+  code_hash: f28779ea1e89d48c4a3d466f1b5ed5656c7e243b07be69d9c5e3ae25bbdf3001
+  data_hash: d95c33aaaa2156b5b8ee0128f7ec4c9c68969207d6c452840ba1b21e5b6a5e31
+  first_day: '2015-01-01'
+  last_day: '2026-11-20'
+  registered_hash: 6a7af5558fa9751efadb4fd76e7fd0207a89271a48335ea256cbc788e41bccec

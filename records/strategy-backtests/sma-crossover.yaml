@@ -1,0 +1,30 @@
+format: 1
+slug: sma-crossover
+title: SMA crossover (20/50)
+family: strategy-backtests
+question: Does buying when the 20-day average crosses above the 50-day average, and selling on the reverse,
+  beat holding?
+method:
+- Buy when the 20-day average of closes moves above the 50-day average; sell when it moves below.
+- Trades on its own signals, with no profit target and no averaging in.
+- Kept as the comparison point that every backtest runs beside the strategy under test.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-22'
+verdict: mixed
+verdict_text: 'No return edge: 2.7% to 6.2% a year under the course''s rules against 10.4% to 10.5% for
+  holding. Like the 200-day rule it cut the worst fall, a cut a later study found unreliable.'
+metrics:
+- label: Yearly return, course money rules (1 / 5 / 10 / 50 parts)
+  value: 3.8% / 4.6% / 6.2% / 2.7%
+- label: Yearly return, no tax and all profit reinvested
+  value: 9.0% / 9.3% / 10.4% / 4.0%
+- label: Yearly return in the earlier 2026-10-21 run
+  value: 4.7% / 5.3% / 6.7% / 2.9%
+  note: The two SMA runs disagree; the sources do not say why.
+- label: Maximum drawdown
+  value: roughly 15% to 25% against 36%
+tags:
+- moving average
+- crossover
+- trend

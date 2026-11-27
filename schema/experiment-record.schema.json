@@ -1,0 +1,382 @@
+{
+  "$defs": {
+    "Family": {
+      "enum": [
+        "strategy-backtests",
+        "signal-studies",
+        "option-rules",
+        "allocation",
+        "risk",
+        "data-checks",
+        "calendar-and-event-effects",
+        "cross-asset-and-macro-signals",
+        "cross-section-rules",
+        "volatility-forecast"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "PrimaryTest": {
+      "additionalProperties": false,
+      "description": "The one test a pre-registered run is judged on: the effect, its p before and after the batch's Holm adjustment, and each half.",
+      "properties": {
+        "batch_size": {
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0.0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "number"
+        },
+        "first_half": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Half"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "p_adjusted": {
+          "title": "P Adjusted",
+          "type": "number"
+        },
+        "p_value": {
+          "title": "P Value",
+          "type": "number"
+        },
+        "rule_net": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Net"
+        },
+        "second_half": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Second Half"
+        },
+        "statistic": {
+          "title": "Statistic",
+          "type": "string"
+        },
+        "trades": {
+          "default": false,
+          "title": "Trades",
+          "type": "boolean"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statistic",
+        "unit",
+        "effect",
+        "p_value",
+        "p_adjusted",
+        "batch_size",
+        "n"
+      ],
+      "title": "PrimaryTest",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "What a run ran on: its code, its data and window, the libraries, and the hash of the rule fixed before it ran.",
+      "properties": {
+        "code_hash": {
+          "title": "Code Hash",
+          "type": "string"
+        },
+        "data_hash": {
+          "title": "Data Hash",
+          "type": "string"
+        },
+        "first_day": {
+          "format": "date",
+          "title": "First Day",
+          "type": "string"
+        },
+        "last_day": {
+          "format": "date",
+          "title": "Last Day",
+          "type": "string"
+        },
+        "libraries": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Libraries"
+        },
+        "registered_hash": {
+          "title": "Registered Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code_hash",
+        "data_hash",
+        "first_day",
+        "last_day",
+        "registered_hash"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "description": "A table of a run's figures: named columns, and rows of the same width.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "title": "Table",
+      "type": "object"
+    },
+    "Verdict": {
+      "enum": [
+        "no-edge",
+        "edge",
+        "mixed",
+        "baseline",
+        "descriptive",
+        "data-check",
+        "data-limited",
+        "not-run-yet"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One experiment that has been run, as the experiment-records repository holds it.\n\nA catalogue entry carries the core only; a recipe run adds its provenance, its primary test when it was judged, its tables and notes.",
+  "properties": {
+    "data": {
+      "title": "Data",
+      "type": "string"
+    },
+    "family": {
+      "$ref": "#/$defs/Family"
+    },
+    "format": {
+      "default": 1,
+      "title": "Format",
+      "type": "integer"
+    },
+    "method": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Method",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/Metric"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "ran_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ran On"
+    },
+    "slug": {
+      "title": "Slug",
+      "type": "string"
+    },
+    "tables": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/Table"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tables"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "test": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PrimaryTest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    },
+    "verdict_text": {
+      "title": "Verdict Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "slug",
+    "title",
+    "family",
+    "question",
+    "method",
+    "data",
+    "verdict",
+    "verdict_text",
+    "metrics",
+    "tags"
+  ],
+  "title": "ExperimentRecord",
+  "type": "object"
+}

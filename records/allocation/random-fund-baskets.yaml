@@ -1,0 +1,92 @@
+format: 1
+slug: random-fund-baskets
+title: Random baskets of equity funds against random baskets of equity ETFs
+family: allocation
+question: Do random baskets of equity mutual funds, drawn without any knowledge of how they did, end ahead
+  of random baskets of equity ETFs over 36 months?
+method:
+- 200 random baskets of five direct-plan growth equity funds from the stored fund universe (closed ones
+  included) and the allocation experiment's 200 random equity ETF baskets, each a lump sum of ₹2,40,000
+  from each quarterly start from 2017 held 36 months, no rebalancing, ₹5,000 minimum trade, no charges
+  on the funds.
+- Median across the starts of the fund crowd's median final value over the ETF crowd's, one-sided towards
+  funds ahead, against 5,000 random relabelings of the baskets (seed 2026).
+data: The stored fund universe's NAVs and the pool ETFs' daily candles from 2016.
+ran_on: '2026-11-25'
+verdict: mixed
+verdict_text: 'Mixed: p 0.004 on its own, but 0.101 after adjusting for the 28 tried together; the halves
+  do not agree, and it must also beat the charges.'
+metrics:
+- label: Effect
+  value: +1.43%
+  note: median across starts of the fund baskets' median final value over the ETF baskets' (one-sided,
+    relabeling the baskets)
+- label: p (this test alone)
+  value: '0.004'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: +6.61%
+  note: the same effect in the first half
+- label: 2021 on
+  value: -2.51%
+  note: the same effect in the second half
+- label: Sample
+  value: '28'
+  note: median final value difference, %
+- label: p after the batch
+  value: '0.101'
+  note: Holm across 28 tried together
+tags:
+- basket
+- mutual funds
+- allocation
+- random
+- recipe
+test:
+  statistic: median across starts of the fund baskets' median final value over the ETF baskets' (one-sided,
+    relabeling the baskets)
+  unit: median final value difference, %
+  effect: 1.425899396468644
+  p_value: 0.004199160167966407
+  p_adjusted: 0.10077984403119376
+  batch_size: 28
+  first_half: 6.612868988690169
+  second_half: -2.508843526765092
+  n: 28
+  cost: 0.0
+  trades: true
+tables:
+  crowds:
+    columns:
+    - Crowd
+    - Baskets
+    - Used at the first / last start
+    - Median final value
+    rows:
+    - - Random equity fund baskets
+      - 200
+      - 200 / 200
+      - ₹385,020
+    - - Random equity ETF baskets
+      - 200
+      - 200 / 200
+      - ₹363,900
+    - - Random ETF baskets, any class (not tested)
+      - 200
+      - 200 / 200
+      - ₹369,363
+notes:
+- 243 stored direct-plan growth equity funds with a year of history before 2017-01-02 were the candidates;
+  200 fund baskets, 200 equity ETF baskets, lump sum of ₹2,40,000, held 36 months from 28 quarterly starts.
+- The six funds of the fifth batch beat 98% of the random fund baskets (median across their starts), against
+  66% of the fund baskets that beat the equity ETF crowd.
+- A fund that stopped is held at its last NAV; a basket with a fund closed before a start is not used
+  at that start, which favours the funds, and the used counts per start are in the table.
+- The funds are charged nothing beyond the expense inside their NAV; the ETF baskets are charged as in
+  the allocation experiment; the two crowds differ in kind and share one market.
+provenance:
+  code_hash: bc25097a63c3a18d215526e195830521445abec09632be730a70ede3172736fe
+  data_hash: 3e0ffe60508a7695fb7c18687648848d4eba9491eb1afb367d52edc2655275b7
+  first_day: '2015-01-01'
+  last_day: '2026-11-23'
+  registered_hash: d2731e7ef27c7d619eb5e296c16c9fac8d98fdb5cafb4779ab263a3a5d16a24e

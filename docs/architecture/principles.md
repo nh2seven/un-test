@@ -2,20 +2,24 @@
 
 Status: in use — read this before any other doc in this directory.
 
-## 1. Records are generated, never written
+## 1. A record changes the way it was made
 
-A record is produced by the code that ran the experiment, together with the hashes of that code, the data it read and the rule it ran under. Nothing here edits a record. In practice:
+A pre-registered experiment's record is produced by the code that ran it, together with the hashes of that code, the data it read and the rule it ran under. A catalogue record was written once from its write-up and has no provenance. In practice:
 
-- A correction is a rerun at the source, which replaces the file.
-- The repository's history is the list of earlier runs, so a record has no "supersedes" field.
-- The schema arrives with the records, from the same writer.
+- A record with provenance changes only by a rerun, which replaces the file.
+- A record without provenance is corrected by a commit that passes CI.
+- The repository's history is the list of earlier versions, so a record has no "supersedes" field.
+- The schema arrives from the same writer as the pre-registered records.
 
 ## 2. A record reads on its own
 
 Everything needed to understand an experiment is in its file: the question, the method, the data and window, the verdict, the figures and, for a pre-registered run, the primary test and its tables. In practice:
 
-- `report`, `doc` and `chart` are names of longer write-ups kept elsewhere: labels, not links.
 - No record depends on another record.
+
+## 5. Nothing names where a record was run
+
+No project, person, tool, page or document behind a record appears in it or in these docs. A record has no field for a link out. The writer refuses a record that would name its source, and no such record is committed here.
 
 ## 3. Typed and versioned
 

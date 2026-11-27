@@ -1,0 +1,40 @@
+format: 1
+slug: signal-fii-futures-position
+title: Foreign investors' index-futures position
+family: signal-studies
+question: Does the net position of foreign institutional investors (FII) in index futures predict the
+  Nifty 50 ETF's next 1, 5 or 20 days?
+method:
+- A rank correlation between the signal on day D and the Nifty 50 ETF's return from the close of D+1 over
+  the next 1, 5 and 20 trading days.
+- 'Pre-registered on 2026-11-07: 10 signals at 3 horizons make 30 tests; each is checked against 2,000
+  circular shifts of the signal, which keep its own autocorrelation.'
+- Holm adjustment (a strict correction for running many tests); a test counts as supported only if it
+  also keeps its sign with p below 0.05 in both halves.
+- 'Signal: FII index futures open interest, (long - short) / (long + short); it covers all index futures,
+  not NIFTY alone.'
+data: Daily closes of the Nifty 50 ETF (NIFTYBEES) and the exchange's India VIX, NIFTY option and participant-position
+  data, 2015-01-01 to 2026-11-06, split into 2015-2020 and 2021-2026.
+ran_on: '2026-11-07'
+verdict: no-edge
+verdict_text: No. Correlations were 0.017 to 0.020 with wide intervals around zero, and every adjusted
+  p-value was 1.0.
+metrics:
+- label: Correlation with next-day return
+  value: '0.018'
+  note: 95% interval -0.021 to 0.060.
+- label: Correlation with 5-day return
+  value: '0.020'
+  note: 95% interval -0.065 to 0.090.
+- label: Correlation with 20-day return
+  value: '0.017'
+  note: 95% interval -0.147 to 0.141.
+- label: Adjusted p-value (Holm), all horizons
+  value: '1.0000'
+- label: Tests supported
+  value: 0 of 3
+tags:
+- FII
+- futures
+- positioning
+- Study 1

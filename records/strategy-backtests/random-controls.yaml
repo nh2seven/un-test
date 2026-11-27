@@ -1,0 +1,32 @@
+format: 1
+slug: random-controls
+title: Random-selection controls
+family: strategy-backtests
+question: What do the same trading rules earn when the ETFs are picked at random, so a strategy has a
+  fair thing to beat?
+method:
+- 'random_rank: each day a fresh random top five goes to the same decision rules, which buy, average in
+  and sell at the profit target as usual.'
+- 'random_hold: ETFs are bought one a day in a fixed random order and never sold.'
+- 20 seeds, reported as the spread of yearly returns; a strategy shows an edge only if it lands well above
+  the middle in more than one period.
+data: The 79-ETF universe, one shared window 2016-01-08 to 2026-10-21, 5 and 10 parts, gross and taxed
+  money rules.
+ran_on: '2026-10-22'
+verdict: baseline
+verdict_text: The yardstick. Picking the same ETFs at random earned about 12.8% to 13.1% a year gross;
+  every strategy was judged by where it landed in this spread, in both halves.
+metrics:
+- label: Random daily top five traded like RSI-rank, gross, 5 parts
+  value: 12.8% median
+- label: Random basket held, gross, 5 parts
+  value: 13.1% median
+  note: Maximum drawdown 38%.
+- label: Random daily top five, taxed, 5 parts
+  value: 10.0% median
+- label: Random basket held, taxed, 5 parts
+  value: 13.0% median
+tags:
+- controls
+- random
+- baseline

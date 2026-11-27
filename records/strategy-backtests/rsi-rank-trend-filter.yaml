@@ -1,0 +1,26 @@
+format: 1
+slug: rsi-rank-trend-filter
+title: RSI-rank with a trend filter
+family: strategy-backtests
+question: Does refusing to buy an ETF that trades below its 200-day average improve RSI-rank?
+method:
+- 'RSI-rank as above with the optional trend filter on: no buy and no average-in for an ETF below its
+  200-day average. The filter never sells.'
+- Run at 1, 5, 10 and 50 parts (a part is a fixed-size slice of capital), after tax only.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-21'
+verdict: no-edge
+verdict_text: 'No. The filter changed little: some part counts gained a point, others lost one, and all
+  stayed far below the 10.5% a year of holding a Nifty 50 ETF.'
+metrics:
+- label: RSI-rank baseline, yearly return (1 / 5 / 10 / 50 parts)
+  value: 3.1% / 6.9% / 7.0% / 5.3%
+- label: With the trend filter on
+  value: 4.3% / 5.9% / 7.3% / 4.7%
+- label: Buy-and-hold of a Nifty 50 ETF
+  value: 10.5% a year
+tags:
+- RSI
+- trend filter
+- 200-day average

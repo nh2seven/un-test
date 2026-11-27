@@ -1,0 +1,34 @@
+format: 1
+slug: intraday30-rv-ridge
+title: Do thirty-minute features improve the ridge forecast?
+family: volatility-forecast
+question: Does the frozen ridge, given the thirty-minute realised-variance features, beat the EWMA and
+  the frozen ridge? Run only if the first step passed.
+method:
+- The frozen ridge's features plus the realised variance at four horizons, the downside share and the
+  jump share of five days, from thirty-minute returns, on the same rows and walk-forward as the first
+  step.
+- The smaller skill and the larger one-sided block-bootstrap p of the two comparisons (against the EWMA
+  and against the frozen ridge), with the least favourable half; counted alone.
+data: As the first step.
+ran_on: '2026-11-24'
+verdict: data-limited
+verdict_text: 'Not judged: Step 1 did not pass, so step 2 is not run'
+metrics:
+- label: Result
+  value: data-limited
+  note: Step 1 did not pass, so step 2 is not run
+- label: Harness
+  value: forecast
+tags:
+- volatility
+- intraday
+- forecast
+- ridge
+- recipe
+provenance:
+  code_hash: c1cd9a26904f149aa108dfd4a02583a582fd50ab82a1ae0a7d75c514d5892ab3
+  data_hash: 3e0ffe60508a7695fb7c18687648848d4eba9491eb1afb367d52edc2655275b7
+  first_day: '2015-01-01'
+  last_day: '2026-11-23'
+  registered_hash: 5e77e25c41702e7314ba9c401edcab3b26137a234891a769536316b678cc2f2c

@@ -1,0 +1,33 @@
+format: 1
+slug: option-rules-banknifty
+title: The same eight rules on BANKNIFTY
+family: option-rules
+question: Do the eight NIFTY rules work on BANKNIFTY, a second market?
+method:
+- A replication under identical rules and the same four-part support test, outside the pre-registered
+  family of 16 tests.
+- The weekly rule runs only in the years BANKNIFTY had weekly expiries.
+data: End-of-day BANKNIFTY futures and options, 2015-01-01 to 2026-11-06.
+ran_on: '2026-11-09'
+verdict: no-edge
+verdict_text: No. None of the eight is supported; the monthly straddle passed all four criteria in 2021-2026
+  but failed the drawdown and the controls in 2015-2020.
+metrics:
+- label: Rules supported
+  value: 0 of 8
+- label: Straddle, 2021-2026
+  value: +31.2%, drawdown 7.5%, control p 0.012
+  note: Passes all four criteria; worst trade -4.5%.
+- label: Straddle, 2015-2020
+  value: +17.1%, drawdown 18.2%
+  note: Fails the drawdown and the controls (95th percentile 25.5%).
+- label: Put-write worst trade (2020)
+  value: -35.1%
+  note: About 10,201 index points.
+- label: Exponential trend, 2021-2026
+  value: -65.1%
+tags:
+- options
+- futures
+- BANKNIFTY
+- replication

@@ -1,0 +1,26 @@
+format: 1
+slug: fixed-holding-periods
+title: 'Holding period: sell after a fixed number of days'
+family: strategy-backtests
+question: Does how long you hold matter more than which ETFs you pick?
+method:
+- 'A random top five bought and sold after a fixed number of days, with the profit target off: 7, 30,
+  90 or 365 days, or never.'
+- 20 seeds; the yearly return shown is the median, at 5 parts and at 10 parts.
+- Run gross and taxed (tax by holding period).
+data: The 79-ETF universe, window 2016 to 2026.
+ran_on: '2026-10-22'
+verdict: edge
+verdict_text: 'Yes, the largest effect found: selling weekly or monthly loses most of the return to short-term
+  tax and idle cash, while a year or more matches never selling. A tax effect, not stock-picking skill.'
+metrics:
+- label: Gross, 5 parts (7 / 30 / 90 / 365 days / never sold)
+  value: 7.6% / 11.1% / 11.2% / 11.7% / 12.3%
+- label: Taxed, 5 parts (same order)
+  value: -1.4% / 4.3% / 6.7% / 11.7% / 12.3%
+- label: Taxed, 10 parts (same order)
+  value: 0.0% / 4.8% / 7.8% / 12.5% / 12.1%
+tags:
+- holding period
+- tax
+- long term

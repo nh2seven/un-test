@@ -1,0 +1,31 @@
+format: 1
+slug: data-candle-cross-check-partial
+title: Candle cross-check, partial data
+family: data-checks
+question: Do Kite's daily candles agree with the exchange's own record of the same days?
+method:
+- Open, high, low, close and volume compared day by day for every ETF with stored candles; a close tolerance
+  of ₹0.05 and a 1% volume tolerance.
+- 'Read-only: nothing is adjusted, dropped or corrected.'
+data: 2015-01-01 to 2025-03-31 (2,528 stored days; the exchange backfill was still running); 131 of 193
+  ETFs had exchange rows.
+ran_on: '2026-11-10'
+verdict: data-check
+verdict_text: 'Almost all disagreement is split adjustment, not error: Kite adjusts history back through
+  unit splits and the exchange''s file is raw. One ETF, MIDSELIETF, genuinely differs.'
+metrics:
+- label: ETF-days compared
+  value: 128,069
+  note: 81,886 agree on every field.
+- label: Disagreements inside split-adjustment runs
+  value: 46,113 of 46,183
+  note: 67 runs in 44 ETFs.
+- label: Real disagreement
+  value: MIDSELIETF only
+  note: 70 days, July 2016 to early 2017.
+- label: Trading days Kite lacks
+  value: '3'
+tags:
+- candles
+- cross-check
+- exchange

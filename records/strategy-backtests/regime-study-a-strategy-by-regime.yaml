@@ -1,0 +1,25 @@
+format: 1
+slug: regime-study-a-strategy-by-regime
+title: Does any strategy win in a kind of market?
+family: strategy-backtests
+question: Does any of the six strategies beat its random controls in a market regime (trend, volatility,
+  drawdown or breadth), beyond chance?
+method:
+- 66 cells (six strategies by eleven regime labels) over 2016-01-07 to 2026-11-13; each strategy's return
+  on the labelled days against the median of 2,000 control seeds on the same days.
+- 'Pre-registered 2026-11-16: Holm-adjusted p under 0.05, positive excess in both halves and two thirds
+  of the label''s episodes won.'
+data: The equity pool's checked candles, the exchange's stock prices for breadth, and India VIX.
+ran_on: '2026-11-16'
+verdict: no-edge
+verdict_text: None of the 66 cells was supported. Several looked strong on their own (52-week-low proximity
+  in downtrends beat 99% of controls) and none survived the adjustment for 66 tests.
+metrics:
+- label: Cells supported
+  value: 0 of 66
+- label: Best raw cell
+  value: low52 in downtrends, +18.2% excess
+  note: Holm p 0.49; the first half was +0.9%.
+tags:
+- regimes
+- random controls

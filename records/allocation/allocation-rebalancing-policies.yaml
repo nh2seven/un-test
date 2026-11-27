@@ -1,0 +1,36 @@
+format: 1
+slug: allocation-rebalancing-policies
+title: Does rebalancing a basket help?
+family: allocation
+question: Does rebalancing a basket, monthly or yearly at several band widths, beat putting new money
+  into the most underweight ETF and never selling?
+method:
+- 'Start with ₹1 lakh and three deposit patterns: lump sum, ₹10,000 a month and an irregular schedule
+  (seed 2026).'
+- 'Five policies: no rebalancing; annual review (band 5 points); monthly review at bands of 10, 5 and
+  2 points; minimum trade ₹5,000.'
+- Fills at the next open with charges, tax by holding period and the exit tax on what is still held; 200
+  random five-ETF baskets plus four named ones.
+- 'Rule fixed beforehand: a more active policy must end higher in at least 70% of baskets in both halves,
+  with a median gain of at least 2%.'
+data: Checked candles of every active pool ETF, 2016-01-08 to 2026-10-21, split at the end of 2020.
+ran_on: '2026-11-06'
+verdict: no-edge
+verdict_text: No. No more active policy met the bar in any deposit pattern, so the default is no rebalancing.
+  Most runs made no sale at all, so it says little about much larger portfolios.
+metrics:
+- label: Baskets tested
+  value: '204'
+  note: 200 random and four named.
+- label: More active policies that met the bar
+  value: none
+- label: Closest call (monthly review, band 2, fixed deposits, first half)
+  value: higher in 85% of baskets, median gain 0.8%
+  note: The bar was 70% and 2%.
+- label: Same policy, second half
+  value: higher in 44% of baskets
+tags:
+- rebalancing
+- tax
+- deposits
+- random baskets

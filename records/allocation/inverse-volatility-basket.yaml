@@ -1,0 +1,73 @@
+format: 1
+slug: inverse-volatility-basket
+title: Inverse-volatility weights
+family: allocation
+question: Does weighting a basket by the inverse of each ETF's volatility beat equal weights?
+method:
+- Weights proportional to the inverse of each ETF's one-year volatility at the start, against equal weights.
+- A one-sided sign test over the 200 random baskets of each basket's median difference across quarterly
+  starts.
+data: Pool ETF daily candles; the allocation simulation.
+ran_on: '2026-11-19'
+verdict: no-edge
+verdict_text: 'No edge: p 1.000 (1.000 adjusted for 28 tried), not distinguishable from chance.'
+metrics:
+- label: Effect
+  value: -0.62%
+  note: share of baskets ahead (one-sided sign test over baskets)
+- label: p (this test alone)
+  value: '1.000'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: -0.84%
+  note: the same effect in the first half
+- label: 2021 on
+  value: -1.42%
+  note: the same effect in the second half
+- label: Sample
+  value: '204'
+  note: median final value difference, %
+- label: p after the batch
+  value: '1.000'
+  note: Holm across 28 tried together
+tags:
+- allocation
+- weights
+- recipe
+test:
+  statistic: share of baskets ahead (one-sided sign test over baskets)
+  unit: median final value difference, %
+  effect: -0.6191227427486357
+  p_value: 0.9999999893990564
+  p_adjusted: 1.0
+  batch_size: 28
+  first_half: -0.8418359241366076
+  second_half: -1.4177006845535056
+  n: 204
+  cost: 0.0
+  trades: true
+tables:
+  differences:
+    columns:
+    - Percentile of the pairs' difference
+    - Inverse-volatility against equal weights
+    rows:
+    - - 5th
+      - -39.25%
+    - - 25th
+      - -6.32%
+    - - 50th
+      - -1.07%
+    - - 75th
+      - +0.91%
+    - - 95th
+      - +6.13%
+notes:
+- Lump sum of ₹2,40,000, no rebalancing, ₹5,000 minimum trade, Zerodha charges, judged 36 months after
+  each quarterly start from 2017; final values after the estimated tax of selling.
+provenance:
+  code_hash: 4f9b0b28f7d0e513bc6b1bbe9037c2b3a8d12b59ba2075085c88cc7cdf34db2e
+  data_hash: d3ab156dd6223cbaeafd08802c24f7caf22844db26a29e472a9132b4aed60e8b
+  first_day: '2015-01-01'
+  last_day: '2026-11-18'
+  registered_hash: 1e2609521fdc6dfa490e0fc5d6e90daf92a520dc3dcbabe5b015abc1119a6876

@@ -1,0 +1,32 @@
+format: 1
+slug: momentum-rotation
+title: Momentum rotation
+family: strategy-backtests
+question: Does holding the ETFs with the best six-month return, and dropping the laggards, beat holding
+  or random picks?
+method:
+- Rank ETFs by their return over the last 126 trading days; buy the top 5 and sell any that fall below
+  15th place.
+- 'Trades on its own signals: no profit target and no averaging in.'
+- Textbook parameters fixed before running and not tuned on this data; compared with a random basket held
+  to the end.
+data: 79 ETFs of the volume-filtered pool (foreign-index and government-securities ETFs left out), daily
+  candles 2015 to 2026, candle data checks on.
+ran_on: '2026-10-22'
+verdict: no-edge
+verdict_text: No. Its best result, 7.7% a year at one part, was still below the 10.4% to 10.5% of holding
+  a Nifty 50 ETF and below the middle of random picks; at 50 parts it sits mostly in cash.
+metrics:
+- label: Yearly return, course money rules (1 / 5 / 10 / 50 parts)
+  value: 7.7% / 7.6% / 6.8% / 1.7%
+- label: Yearly return, no tax and all profit reinvested
+  value: 11.9% / 11.5% / 10.1% / 2.5%
+- label: Buy-and-hold of a Nifty 50 ETF
+  value: 10.4% to 10.5% a year
+- label: Against its random control
+  value: below the median
+  note: The source groups it with four other strategies, most in the bottom quarter or below every seed.
+tags:
+- momentum
+- rotation
+- 126-day return

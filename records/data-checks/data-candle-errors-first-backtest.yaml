@@ -1,0 +1,28 @@
+format: 1
+slug: data-candle-errors-first-backtest
+title: Bad candles found by the first real backtest
+family: data-checks
+question: Are the stored daily candles clean enough to backtest on?
+method:
+- The first real-history backtest produced absurd single-position losses and returns; the stored candles
+  were then searched for the cause.
+- The candle data checks (bad prints, spikes, splits, gaps) now cut such history out of every strategy
+  and backtest.
+data: Stored daily candles for the pool ETFs, found on 2026-10-21.
+ran_on: '2026-10-21'
+verdict: data-check
+verdict_text: 'The data was wrong: bad prints, a four-year hole and a unit split read as a crash inflated
+  one result about threefold. The checks now cut such history out.'
+metrics:
+- label: One-part RSI-rank total return with the errors left in
+  value: about 225%
+- label: The same, with the errors cut out
+  value: about 63%
+- label: Faults found
+  value: 3 ETFs
+  note: Bad prints on a Sunday and in March 2017; a four-year hole; a 10-for-1 unit split shown as a 90%
+    fall.
+tags:
+- candles
+- bad prints
+- splits

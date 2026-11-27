@@ -1,0 +1,36 @@
+format: 1
+slug: futures-f3-volatility-timed
+title: Volatility-timed long exposure
+family: option-rules
+question: Does holding NIFTY futures only in months when volatility is below its usual level make money?
+method:
+- On each month's last trading day, hold futures through the next month if 21-day realised volatility
+  is below the mean of its last 252 values; otherwise stay flat.
+- Signals traded at the next day's settle; controls rotate the rule's own position series 1,000 times.
+- 'Pre-registered on 2026-11-09: every entry and exit at the day''s settlement price; stops are checked
+  on daily settles only, so every tail figure is a lower bound.'
+- Brokerage, taxes, exchange charges, stamp duty, GST and slippage are charged; margin is not modelled,
+  so results are percent of the index level, not return on capital.
+- Supported only if, in both halves, the net total is above zero, drawdown is at most half the total,
+  the total beats the controls' 95th percentile and the worst trade is at most 8 times the average win.
+data: End-of-day NIFTY futures and options from the exchange, 2015-01-01 to 2026-11-06 (2,924 trading
+  days), split into trades entered in 2015-2020 and 2021-2026.
+ran_on: '2026-11-09'
+verdict: no-edge
+verdict_text: No. +41.6% in the first half, then -2.3% in the second with a 27.7% drawdown; below the
+  controls' 95th percentile in both halves.
+metrics:
+- label: Net total, 2015-2020 / 2021-2026
+  value: +41.6% / -2.3% of the index level
+- label: Win rate
+  value: 45%
+- label: Worst trade / worst month
+  value: -10.3% / -7.4%
+- label: Maximum drawdown, 2015-2020 / 2021-2026
+  value: 18.8% / 27.7%
+- label: Random timings' 95th percentile, 2015-2020 / 2021-2026
+  value: 60.0% / 37.6%
+tags:
+- futures
+- volatility
+- NIFTY

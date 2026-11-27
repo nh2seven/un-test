@@ -1,0 +1,33 @@
+format: 1
+slug: data-candle-cross-check-full
+title: Candle cross-check, full history
+family: data-checks
+question: Over the full history, where do Kite's candles and the exchange's record disagree?
+method:
+- The same read-only comparison as the partial run, after the exchange backfill finished.
+- Where closes differ, the exchange's previous close on the next published day is the evidence for which
+  source is wrong.
+data: 2015-01-01 to 2026-11-09, 2,925 days with an exchange file; all 193 ETFs compared.
+ran_on: '2026-11-10'
+verdict: data-check
+verdict_text: Mostly split adjustment again. Of 396 differing closes the evidence points at Kite for 218
+  and at the exchange for 12; nothing was changed. The sources still list this run as pending.
+metrics:
+- label: ETF-days compared
+  value: 214,554
+  note: 158,537 agree on every field.
+- label: Split-adjustment runs
+  value: '75'
+  note: In 52 ETFs.
+- label: Close differences
+  value: '396'
+  note: Kite likely wrong 218, exchange 12, undetermined 166.
+- label: Volume differences
+  value: '197'
+- label: Days Kite lacks
+  value: '76'
+  note: In 37 ETFs.
+tags:
+- candles
+- cross-check
+- exchange

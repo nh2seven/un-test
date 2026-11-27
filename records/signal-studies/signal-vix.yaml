@@ -1,0 +1,38 @@
+format: 1
+slug: signal-vix
+title: India VIX level
+family: signal-studies
+question: Does the India VIX, the market's fear gauge, on one day predict the Nifty 50 ETF over the next
+  1, 5 or 20 trading days?
+method:
+- A rank correlation between the signal on day D and the Nifty 50 ETF's return from the close of D+1 over
+  the next 1, 5 and 20 trading days.
+- 'Pre-registered on 2026-11-07: 10 signals at 3 horizons make 30 tests; each is checked against 2,000
+  circular shifts of the signal, which keep its own autocorrelation.'
+- Holm adjustment (a strict correction for running many tests); a test counts as supported only if it
+  also keeps its sign with p below 0.05 in both halves.
+- 'Signal: the India VIX close on day D.'
+data: Daily closes of the Nifty 50 ETF (NIFTYBEES) and the exchange's India VIX, NIFTY option and participant-position
+  data, 2015-01-01 to 2026-11-06, split into 2015-2020 and 2021-2026.
+ran_on: '2026-11-07'
+verdict: no-edge
+verdict_text: 'No. It came closest: the next-day link (0.060) passed the strict correction on the full
+  period but failed in 2021-2026 (p 0.11), so it is not supported.'
+metrics:
+- label: Correlation with next-day return
+  value: '0.060'
+  note: 95% interval 0.018 to 0.099.
+- label: Correlation with 5-day return
+  value: '0.093'
+  note: 95% interval 0.019 to 0.159.
+- label: Correlation with 20-day return
+  value: '0.154'
+  note: 95% interval -0.008 to 0.297.
+- label: Adjusted p-value (Holm), 1 / 5 / 20 days
+  value: 0.0150 / 0.2754 / 0.7136
+- label: Tests supported
+  value: 0 of 3
+tags:
+- VIX
+- volatility
+- Study 1

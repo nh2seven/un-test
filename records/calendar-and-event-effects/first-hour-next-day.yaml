@@ -1,0 +1,56 @@
+format: 1
+slug: first-hour-next-day
+title: The first hour and the next day
+family: calendar-and-event-effects
+question: Does the first hour's move (09:30 to 10:15) predict the next session's move from 09:30 to the
+  close?
+method:
+- The 09:30 to 10:15 return against the next session's return from its 09:30 price to its last price.
+- Rank correlation of the two, circular-shift null (2,000 shifts, seed 2026).
+data: NIFTYBEES 15-minute candles.
+ran_on: '2026-11-20'
+verdict: mixed
+verdict_text: 'Mixed: p 0.011 on its own, but 0.242 after adjusting for the 28 tried together; one sign
+  in both halves, and it must also beat the charges.'
+metrics:
+- label: Effect
+  value: '+0.048'
+  note: rank correlation of the first hour's return with the next session's return from 09:30 to the close
+- label: p (this test alone)
+  value: '0.011'
+  note: before the batch's Holm adjustment
+- label: 2016 to 2020
+  value: '+0.068'
+  note: the same effect in the first half
+- label: 2021 on
+  value: '+0.033'
+  note: the same effect in the second half
+- label: Sample
+  value: 2,667
+  note: rank correlation
+- label: p after the batch
+  value: '0.242'
+  note: Holm across 28 tried together
+tags:
+- intraday
+- nifty
+- recipe
+test:
+  statistic: rank correlation of the first hour's return with the next session's return from 09:30 to
+    the close
+  unit: rank correlation
+  effect: 0.04818292342969568
+  p_value: 0.010994502748625687
+  p_adjusted: 0.24187906046976512
+  batch_size: 28
+  first_half: 0.06753957304077018
+  second_half: 0.03258636596984036
+  n: 2667
+  cost: 0.0
+  trades: false
+provenance:
+  code_hash: f28779ea1e89d48c4a3d466f1b5ed5656c7e243b07be69d9c5e3ae25bbdf3001
+  data_hash: d95c33aaaa2156b5b8ee0128f7ec4c9c68969207d6c452840ba1b21e5b6a5e31
+  first_day: '2015-01-01'
+  last_day: '2026-11-20'
+  registered_hash: 6a7af5558fa9751efadb4fd76e7fd0207a89271a48335ea256cbc788e41bccec
