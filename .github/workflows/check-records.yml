@@ -1,0 +1,40 @@
+# Checks every record: the schema, then its file name and format. See docs/runbooks/checking-records.md.
+name: check records
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install check-jsonschema pyyaml
+      - name: Every record against the schema
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(records/*/*.yaml)
+          if [ ${#files[@]} -eq 0 ]; then echo "No records yet."; exit 0; fi
+          check-jsonschema --schemafile schema/experiment-record.schema.json "${files[@]}"
+      - name: Every record filed under its family and slug, at format 1
+        shell: python
+        run: |
+          import sys
+          from pathlib import Path
+          import yaml
+          bad = []
+          files = sorted(Path("records").glob("*/*.yaml"))
+          for path in files:
+              record = yaml.safe_load(path.read_text(encoding="utf-8"))
+              where = f"{record.get('family')}/{record.get('slug')}"
+              if f"{path.parent.name}/{path.stem}" != where:
+                  bad.append(f"{path} is filed at {path.parent.name}/{path.stem} but is {where}")
+              if record.get("format") != 1:
+                  bad.append(f"{path} has format {record.get('format')}")
+          print("\n".join(bad) or f"{len(files)} records filed correctly.")
+          sys.exit(1 if bad else 0)

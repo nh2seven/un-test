@@ -1,12 +1,11 @@
 # Invariants
 
-Status: <phase>. Follows [principles.md](../principles.md).
+Status: format 1. Follows [principles.md](../principles.md).
 
-These are concrete, checkable rules — not guidelines. Each one is distilled from a decision already made elsewhere in `docs/architecture/`; this doc exists so they're in one place instead of scattered across ten files.
+**The law of this list:** a new invariant lands with a check that enforces it, in the same change. A rule nothing here checks is listed in [data-models.md](data-models.md#rules-the-schema-cannot-express) instead.
 
-**The law of this list:** a new invariant lands with a test (or a lint/schema check) that enforces it, in the same change. If nothing enforces it, it's a preference, not an invariant — don't add it here.
+Implementation scope: all three are checked by the CI workflow on every push and pull request; the workflow has not run on GitHub yet ([the checklist](../../checklist.md)).
 
-Implementation scope: <which rules actually have enforcing checks today vs. which remain requirements for unbuilt components — keep this honest, see [the checklist](../../checklist.md).>
-
-1. **<Invariant — one checkable sentence about what must never break>.** See [<doc where the decision lives>](path).
-2. **<...>** See [<...>](path).
+1. **Every record validates against `schema/experiment-record.schema.json`.** See [data-models.md](data-models.md).
+2. **Every record is filed at `records/<family>/<slug>.yaml` for its own family and slug.** See [data-models.md](data-models.md#rules-the-schema-cannot-express).
+3. **Every record's `format` is 1.** See [principles.md](../principles.md#3-typed-and-versioned).

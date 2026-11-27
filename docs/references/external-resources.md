@@ -1,7 +1,10 @@
 # External Resources
 
-Papers, model cards, and third-party docs the project is built on — all genuinely public, no login or paywall. Group by topic; link, never inline (the summary of what a source says belongs in the architecture or research doc that uses it, with the link here as its provenance).
+## Validation
 
-## <Topic>
+- JSON Schema, draft 2020-12 — https://json-schema.org/draft/2020-12 — the schema language of `schema/experiment-record.schema.json`
+- check-jsonschema — https://github.com/python-jsonschema/check-jsonschema — the command-line validator the runbook and CI use
 
-- <Source> — <link> — <one line: what it establishes>
+## Statistics
+
+- Holm, "A simple sequentially rejective multiple test procedure" (1979) — https://www.jstor.org/stable/4615733 — the adjustment behind `p_adjusted`

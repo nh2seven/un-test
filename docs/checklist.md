@@ -1,15 +1,13 @@
 # Component Checklist
 
-Tracks every major component across three separate questions. Update this as work happens — it's a living doc, not a one-time snapshot.
+Tracks every component across three questions: is the design settled, is it built, is it tested.
 
-- **Design** — did we deliberate on this enough? Are the doc's open questions resolved, with no unresolved "TBD"/"recommendation, not decision" language left for MVP scope?
-- **Build** — did we build it properly? Code exists implementing the documented contract, matches the documented schema, passes lint/type-check.
-- **Test** — did we test it properly? Automated tests cover the component's schema boundaries and the specific failure modes named in its doc, including any [invariant](architecture/platform/invariants.md) it's responsible for.
-
-| Component   | Design         | Build         | Test         | Doc                               |
-| ----------- | -------------- | ------------- | ------------ | --------------------------------- |
-| <component> | <design state> | <build state> | <test state> | <link to its `architecture/` doc> |
+| Component     | Design                        | Build                                                                    | Test                                 | Doc                                                                                           |
+| ------------- | ----------------------------- | ------------------------------------------------------------------------ | ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Record format | Settled: format 1             | The schema arrives from the writer with the first records; none here yet | Checked by the writer before writing | [data-models.md](architecture/platform/data-models.md)                                        |
+| Records       | Settled                       | None yet                                                                 | —                                    | [README](../README.md)                                                                        |
+| CI check      | Settled: the three invariants | Workflow written                                                         | Not yet run on GitHub                | [invariants.md](architecture/platform/invariants.md), [runbook](runbooks/checking-records.md) |
 
 ## Currently open design questions
 
-- <the question, and which component's doc it belongs under>
+None.

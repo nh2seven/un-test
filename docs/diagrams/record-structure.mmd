@@ -1,0 +1,53 @@
+classDiagram
+    class ExperimentRecord {
+        format: 1
+        slug
+        title
+        family
+        question
+        method[]
+        data
+        ran_on?
+        verdict
+        verdict_text
+        doc
+        tags[]
+        report?
+        chart?
+        notes[]?
+    }
+    class Metric {
+        label
+        value
+        note?
+    }
+    class PrimaryTest {
+        statistic
+        unit
+        effect
+        p_value
+        p_adjusted
+        batch_size
+        first_half?
+        second_half?
+        n
+        cost
+        trades
+        rule_net?
+    }
+    class Table {
+        columns[]
+        rows[][]
+    }
+    class Provenance {
+        code_hash
+        data_hash
+        first_day
+        last_day
+        registered_hash
+        libraries?
+    }
+    ExperimentRecord "1" *-- "2..6" Metric : metrics
+    ExperimentRecord "1" *-- "0..1" PrimaryTest : test
+    ExperimentRecord "1" *-- "0..*" Table : tables
+    ExperimentRecord "1" *-- "0..1" Provenance : provenance
