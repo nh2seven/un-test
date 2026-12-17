@@ -1,0 +1,214 @@
+format: 2
+slug: rl-0005-regime-bonds-2026-12-14
+title: 'RL-0005: Regime family: the Indian bond proxy'
+family: regime-labs
+question: Among the Bonds features, labels and strategy arms, do the best cells of the first half hold
+  up on the second half beyond chance, after paying for every test already made?
+method:
+- Discover the top cells on the first half only, ranked by the strategy's place among its controls.
+- Freeze the selection and its hash before any second-half day is read.
+- Test each selected cell once on the second half, Holm-adjusted together with every earlier spent test.
+data: Stored arm and control streams from 2016-01-07 to 2026-11-17 (2,689 aligned days); 6 strategy arms.
+ran_on: '2026-12-14'
+verdict: no-edge
+verdict_text: 0 of 5 confirmed; Holm-adjusted together with 20 earlier tests, 25 in all.
+metrics:
+- label: Hypotheses tested
+  value: '5'
+  note: top 5 of the search
+- label: Confirmed
+  value: '0'
+- label: Earlier tests paid
+  value: '20'
+- label: Adjusted together
+  value: '25'
+  note: Holm over every second-half test
+- label: Control seeds
+  value: 1,000
+- label: Window
+  value: 2016-01-07 to 2026-11-17
+  note: 2,689 days
+tags:
+- regime
+- confirmatory
+- bonds
+tests:
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: 0.07966486010188245
+  p_value: 0.000999000999000999
+  p_adjusted: 0.024975024975024976
+  batch_size: 25
+  second_half: 0.07966486010188245
+  n: 477
+  cost: 0.0
+  trades: false
+  name: sma in gsec_change_60 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: 0.13738195241076584
+  p_value: 0.000999000999000999
+  p_adjusted: 0.024975024975024976
+  batch_size: 25
+  second_half: 0.13738195241076584
+  n: 477
+  cost: 0.0
+  trades: false
+  name: trend_200 in gsec_change_60 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: 0.08645401702467415
+  p_value: 0.07392607392607392
+  p_adjusted: 1.0
+  batch_size: 25
+  second_half: 0.08645401702467415
+  n: 402
+  cost: 0.0
+  trades: false
+  name: low52 in gsec_change_60 mid
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.12081853880285287
+  p_value: 0.999000999000999
+  p_adjusted: 1.0
+  batch_size: 25
+  second_half: -0.12081853880285287
+  n: 477
+  cost: 0.0
+  trades: false
+  name: low52 in gsec_change_60 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.07064547096414792
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 25
+  second_half: -0.07064547096414792
+  n: 477
+  cost: 0.0
+  trades: false
+  name: momentum in gsec_change_60 high
+tables:
+  Selection:
+    columns:
+    - Arm
+    - Feature
+    - Label
+    - First-half place
+    - First-half excess
+    - Days
+    - Episodes
+    rows:
+    - - sma
+      - gsec_change_60
+      - high
+      - 100.0%
+      - 20.8%
+      - '261'
+      - '7'
+    - - trend_200
+      - gsec_change_60
+      - high
+      - 99.5%
+      - 7.3%
+      - '261'
+      - '7'
+    - - low52
+      - gsec_change_60
+      - mid
+      - 78.1%
+      - 2.9%
+      - '266'
+      - '18'
+    - - low52
+      - gsec_change_60
+      - high
+      - 78.0%
+      - 2.2%
+      - '261'
+      - '7'
+    - - momentum
+      - gsec_change_60
+      - high
+      - 60.9%
+      - 0.9%
+      - '261'
+      - '7'
+  Confirmation:
+    columns:
+    - Arm
+    - Feature
+    - Label
+    - Days
+    - Episodes
+    - Return
+    - Excess
+    - p
+    - Adjusted p
+    - Consistency
+    - Reading
+    rows:
+    - - sma
+      - gsec_change_60
+      - high
+      - '477'
+      - '15'
+      - 43.6%
+      - 8.0%
+      - '0.0010'
+      - '0.0250'
+      - 53.3%
+      - not confirmed
+    - - trend_200
+      - gsec_change_60
+      - high
+      - '477'
+      - '15'
+      - 49.3%
+      - 13.7%
+      - '0.0010'
+      - '0.0250'
+      - 53.3%
+      - not confirmed
+    - - low52
+      - gsec_change_60
+      - mid
+      - '402'
+      - '26'
+      - 38.0%
+      - 8.6%
+      - '0.0739'
+      - '1.0000'
+      - 50.0%
+      - not confirmed
+    - - low52
+      - gsec_change_60
+      - high
+      - '477'
+      - '15'
+      - 30.7%
+      - -12.1%
+      - '0.9990'
+      - '1.0000'
+      - 33.3%
+      - not confirmed
+    - - momentum
+      - gsec_change_60
+      - high
+      - '477'
+      - '15'
+      - 28.5%
+      - -7.1%
+      - '1.0000'
+      - '1.0000'
+      - 40.0%
+      - not confirmed
+notes:
+- Every test made on the second half is in the spent-tests register; this run's cells are added in the
+  same transaction.
+provenance:
+  code_hash: d5b781f4a4a12ed4fba842945398a6e408aeecdfd17bb4e33a5d61f8c2e4130c
+  data_hash: a6987112168b67d0cc3304bc6af79c1e2a9a966f0a1a9dfea417649f83bc81e4
+  first_day: '2016-01-07'
+  last_day: '2026-11-17'
+  registered_hash: 12b10c993633b1306320364cb147c2186f9496ea0b42be53255409bc139e4c99

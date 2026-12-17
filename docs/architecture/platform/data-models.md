@@ -1,6 +1,6 @@
 # Data Models
 
-Status: format 1. The JSON Schema is `schema/experiment-record.schema.json` (draft 2020-12). Unknown fields are refused at every level.
+Status: formats 1 and 2. The JSON Schema is `schema/experiment-record.schema.json` (draft 2020-12). Unknown fields are refused at every level.
 
 Diagram: [record-structure.mmd](../../diagrams/record-structure.mmd).
 
@@ -10,10 +10,10 @@ One YAML file per experiment at `records/<family>/<slug>.yaml`. Fields marked "o
 
 | Field          | Type                 | Required | Notes                                                                                 |
 | -------------- | -------------------- | -------- | ------------------------------------------------------------------------------------- |
-| `format`       | integer              | yes      | 1                                                                                     |
+| `format`       | integer              | yes      | 1, or 2 for a multi-test record                                                       |
 | `slug`         | string               | yes      | Lower-case letters and digits in words joined by single hyphens; equals the file name |
 | `title`        | string               | yes      | Not blank                                                                             |
-| `family`       | string               | yes      | One of the ten families below; equals the folder name                                 |
+| `family`       | string               | yes      | One of the eleven families below; equals the folder name                              |
 | `question`     | string               | yes      | Not blank                                                                             |
 | `method`       | list of strings      | yes      | At least one sentence; none blank                                                     |
 | `data`         | string               | yes      | Not blank                                                                             |
@@ -22,12 +22,13 @@ One YAML file per experiment at `records/<family>/<slug>.yaml`. Fields marked "o
 | `verdict_text` | string               | yes      | 1 to 240 characters                                                                   |
 | `metrics`      | list of metric       | yes      | 2 to 6                                                                                |
 | `tags`         | list of strings      | yes      | At least one; none blank                                                              |
-| `test`         | primary test         | optional | Pre-registered runs only                                                              |
+| `test`         | primary test         | optional | Format 1 pre-registered runs only                                                     |
+| `tests`        | list of case test    | optional | Format 2 multi-test runs only; at least one when present                              |
 | `tables`       | map of name to table | optional | Pre-registered runs only; at least one when present                                   |
 | `notes`        | list of strings      | optional | Pre-registered runs only; at least one when present                                   |
 | `provenance`   | provenance           | optional | Pre-registered runs only                                                              |
 
-**Families:** `strategy-backtests`, `signal-studies`, `option-rules`, `allocation`, `risk`, `data-checks`, `calendar-and-event-effects`, `cross-asset-and-macro-signals`, `cross-section-rules`, `volatility-forecast`.
+**Families:** `strategy-backtests`, `signal-studies`, `option-rules`, `allocation`, `risk`, `data-checks`, `calendar-and-event-effects`, `cross-asset-and-macro-signals`, `cross-section-rules`, `volatility-forecast`, `regime-labs`.
 
 **Verdicts:** `edge`, `mixed`, `no-edge`, `data-limited`, `baseline`, `descriptive`, `data-check`. The README says what each means.
 
@@ -56,6 +57,10 @@ One YAML file per experiment at `records/<family>/<slug>.yaml`. Fields marked "o
 | `trades`      | boolean | optional | Whether the rule trades; false when absent                          |
 | `rule_net`    | number  | optional | Finite; the rule's own return after charges                         |
 
+### Case test (format 2)
+
+A format-2 record tests several named cases in one experiment. Every case carries the same fields as the primary test, plus a non-blank `name` identifying the case; `test` is absent and `tests` holds at least one case test. `p_adjusted` and `batch_size` are the Holm adjustment over every test the run counted together. The record's verdict is `edge` if every case passed, `mixed` if some did and `no-edge` if none did.
+
 ### Table
 
 | Field     | Type                              | Required | Notes                                         |
@@ -79,8 +84,8 @@ One YAML file per experiment at `records/<family>/<slug>.yaml`. Fields marked "o
 The writer enforces these before a record is written; CI checks the first two again ([invariants.md](invariants.md)).
 
 - The file is at `records/<family>/<slug>.yaml` for its own `family` and `slug`.
-- `format` is 1.
-- A record with `test`, `tables` or `notes` has `provenance`.
+- `format` is 1 or 2. Format 1 has no `tests`; format 2 has a non-empty `tests` and no `test`.
+- A record with `test`, `tests`, `tables` or `notes` has `provenance`.
 - A record with `provenance` has `ran_on`, not before `provenance.last_day`.
-- A record with `provenance` is `data-limited` exactly when it has no `test`.
+- A record with `provenance` is `data-limited` exactly when it has neither `test` nor `tests`.
 - The text limits above: blank strings, the metric count, the length of `verdict_text`, the ranges of p and the hash pattern.

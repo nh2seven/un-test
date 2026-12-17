@@ -1,5 +1,101 @@
 {
   "$defs": {
+    "CaseTest": {
+      "additionalProperties": false,
+      "description": "One named test in a format-2 multi-test record: the same primary-test fields and what it tested.",
+      "properties": {
+        "batch_size": {
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0.0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "number"
+        },
+        "first_half": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Half"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "p_adjusted": {
+          "title": "P Adjusted",
+          "type": "number"
+        },
+        "p_value": {
+          "title": "P Value",
+          "type": "number"
+        },
+        "rule_net": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Net"
+        },
+        "second_half": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Second Half"
+        },
+        "statistic": {
+          "title": "Statistic",
+          "type": "string"
+        },
+        "trades": {
+          "default": false,
+          "title": "Trades",
+          "type": "boolean"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statistic",
+        "unit",
+        "effect",
+        "p_value",
+        "p_adjusted",
+        "batch_size",
+        "n",
+        "name"
+      ],
+      "title": "CaseTest",
+      "type": "object"
+    },
     "Family": {
       "enum": [
         "strategy-backtests",
@@ -11,7 +107,8 @@
         "calendar-and-event-effects",
         "cross-asset-and-macro-signals",
         "cross-section-rules",
-        "volatility-forecast"
+        "volatility-forecast",
+        "regime-labs"
       ],
       "title": "Family",
       "type": "string"
@@ -352,6 +449,21 @@
         }
       ],
       "default": null
+    },
+    "tests": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/CaseTest"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tests"
     },
     "title": {
       "title": "Title",

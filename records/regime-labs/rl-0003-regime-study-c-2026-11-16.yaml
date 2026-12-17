@@ -1,0 +1,351 @@
+format: 2
+slug: rl-0003-regime-study-c-2026-11-16
+title: 'RL-0003: Study C: discovery and one test'
+family: regime-labs
+question: Which tier-2 conditions deserve a hypothesis, and do the best of them hold up on the held-out
+  half?
+method:
+- Discover the top cells on the first half only, ranked by the strategy's place among its controls.
+- Write the selection and its hash before any second-half day is read.
+- Evaluate each selected cell once on the second half with Study A's measures.
+data: Stored arm and control streams from 2016-01-07 to 2026-11-13 (2,689 days).
+ran_on: '2026-11-16'
+verdict: mixed
+verdict_text: 1 of 10 confirmed. Selection frozen before the second half was read (hash 16d3d05cb68a0f5e6ca1d58c1f629a78c0c5c2a4acb67be7fb077b8c3183490e).
+  The second half is spent by this one test.
+metrics:
+- label: Hypotheses tested
+  value: '10'
+- label: Confirmed
+  value: '1'
+- label: Control seeds
+  value: 1,000
+- label: Window
+  value: 2016-01-07 to 2026-11-13
+  note: 2,689 days
+tags:
+- regime
+- study-c
+- discovery
+tests:
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.12070215339860724
+  p_value: 0.9790209790209791
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.12070215339860724
+  n: 381
+  cost: 0.0
+  trades: false
+  name: sma in gap_vs_day_10 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.05059704459764147
+  p_value: 0.8501498501498501
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.05059704459764147
+  n: 407
+  cost: 0.0
+  trades: false
+  name: sma in vix_change_5 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: 0.07995926029359114
+  p_value: 0.000999000999000999
+  p_adjusted: 0.00999000999000999
+  batch_size: 10
+  second_half: 0.07995926029359114
+  n: 251
+  cost: 0.0
+  trades: false
+  name: sma in average_correlation_60 mid
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: 0.04779314369580959
+  p_value: 0.003996003996003996
+  p_adjusted: 0.03596403596403597
+  batch_size: 10
+  second_half: 0.04779314369580959
+  n: 546
+  cost: 0.0
+  trades: false
+  name: sma in ret_20 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.23126010262128216
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.23126010262128216
+  n: 453
+  cost: 0.0
+  trades: false
+  name: sma in vix_change_20 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.05857319086973767
+  p_value: 0.8871128871128872
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.05857319086973767
+  n: 479
+  cost: 0.0
+  trades: false
+  name: sma in realised_vol_20 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.1805226128637807
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.1805226128637807
+  n: 556
+  cost: 0.0
+  trades: false
+  name: sma in slope_ma50 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.15149436745125755
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.15149436745125755
+  n: 582
+  cost: 0.0
+  trades: false
+  name: sma in ret_60 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.16976455557912928
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.16976455557912928
+  n: 829
+  cost: 0.0
+  trades: false
+  name: sma in gold_vs_equity_60 gold
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.08178352655153559
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 10
+  second_half: -0.08178352655153559
+  n: 521
+  cost: 0.0
+  trades: false
+  name: sma in dist_ma200 low
+tables:
+  Selection:
+    columns:
+    - Arm
+    - Feature
+    - Label
+    - First-half place
+    - First-half excess
+    - Days
+    - Episodes
+    rows:
+    - - sma
+      - gap_vs_day_10
+      - high
+      - 100.0%
+      - 32.6%
+      - '519'
+      - '32'
+    - - sma
+      - vix_change_5
+      - high
+      - 100.0%
+      - 31.1%
+      - '398'
+      - '37'
+    - - sma
+      - average_correlation_60
+      - mid
+      - 100.0%
+      - 28.1%
+      - '238'
+      - '13'
+    - - sma
+      - ret_20
+      - low
+      - 100.0%
+      - 27.4%
+      - '364'
+      - '18'
+    - - sma
+      - vix_change_20
+      - high
+      - 100.0%
+      - 26.7%
+      - '408'
+      - '23'
+    - - sma
+      - realised_vol_20
+      - high
+      - 100.0%
+      - 25.1%
+      - '397'
+      - '11'
+    - - sma
+      - slope_ma50
+      - low
+      - 100.0%
+      - 24.7%
+      - '378'
+      - '9'
+    - - sma
+      - ret_60
+      - low
+      - 100.0%
+      - 23.3%
+      - '354'
+      - '9'
+    - - sma
+      - gold_vs_equity_60
+      - gold
+      - 100.0%
+      - 21.9%
+      - '476'
+      - '11'
+    - - sma
+      - dist_ma200
+      - low
+      - 100.0%
+      - 21.5%
+      - '359'
+      - '7'
+  Confirmation:
+    columns:
+    - Arm
+    - Feature
+    - Label
+    - Days
+    - Episodes
+    - Return
+    - Excess
+    - p
+    - Adjusted p
+    - Consistency
+    - Reading
+    rows:
+    - - sma
+      - gap_vs_day_10
+      - high
+      - '381'
+      - '31'
+      - 43.3%
+      - -12.1%
+      - '0.9790'
+      - '1.0000'
+      - 54.8%
+      - not confirmed
+    - - sma
+      - vix_change_5
+      - high
+      - '407'
+      - '40'
+      - 27.0%
+      - -5.1%
+      - '0.8501'
+      - '1.0000'
+      - 57.5%
+      - not confirmed
+    - - sma
+      - average_correlation_60
+      - mid
+      - '251'
+      - '17'
+      - 16.4%
+      - 8.0%
+      - '0.0010'
+      - '0.0100'
+      - 70.6%
+      - confirmed
+    - - sma
+      - ret_20
+      - low
+      - '546'
+      - '25'
+      - 20.4%
+      - 4.8%
+      - '0.0040'
+      - '0.0360'
+      - 52.0%
+      - not confirmed
+    - - sma
+      - vix_change_20
+      - high
+      - '453'
+      - '30'
+      - 52.7%
+      - -23.1%
+      - '1.0000'
+      - '1.0000'
+      - 40.0%
+      - not confirmed
+    - - sma
+      - realised_vol_20
+      - high
+      - '479'
+      - '20'
+      - 46.3%
+      - -5.9%
+      - '0.8871'
+      - '1.0000'
+      - 50.0%
+      - not confirmed
+    - - sma
+      - slope_ma50
+      - low
+      - '556'
+      - '9'
+      - -3.0%
+      - -18.1%
+      - '1.0000'
+      - '1.0000'
+      - 33.3%
+      - not confirmed
+    - - sma
+      - ret_60
+      - low
+      - '582'
+      - '16'
+      - -11.3%
+      - -15.1%
+      - '1.0000'
+      - '1.0000'
+      - 31.2%
+      - not confirmed
+    - - sma
+      - gold_vs_equity_60
+      - gold
+      - '829'
+      - '16'
+      - 13.5%
+      - -17.0%
+      - '1.0000'
+      - '1.0000'
+      - 37.5%
+      - not confirmed
+    - - sma
+      - dist_ma200
+      - low
+      - '521'
+      - '9'
+      - -4.9%
+      - -8.2%
+      - '1.0000'
+      - '1.0000'
+      - 44.4%
+      - not confirmed
+provenance:
+  code_hash: d5b781f4a4a12ed4fba842945398a6e408aeecdfd17bb4e33a5d61f8c2e4130c
+  data_hash: a6987112168b67d0cc3304bc6af79c1e2a9a966f0a1a9dfea417649f83bc81e4
+  first_day: '2016-01-07'
+  last_day: '2026-11-13'
+  registered_hash: ee6d43481c9558ad95adf86038d34af16797b8b33bed1062f540f335505b04ab

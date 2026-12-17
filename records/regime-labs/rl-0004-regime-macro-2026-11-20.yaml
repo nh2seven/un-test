@@ -1,0 +1,359 @@
+format: 2
+slug: rl-0004-regime-macro-2026-11-20
+title: 'RL-0004: Regime family: the macro features'
+family: regime-labs
+question: Among the Macro features, labels and strategy arms, do the best cells of the first half hold
+  up on the second half beyond chance, after paying for every test already made?
+method:
+- Discover the top cells on the first half only, ranked by the strategy's place among its controls.
+- Freeze the selection and its hash before any second-half day is read.
+- Test each selected cell once on the second half, Holm-adjusted together with every earlier spent test.
+data: Stored arm and control streams from 2016-01-07 to 2026-11-17 (2,689 aligned days); 6 strategy arms.
+ran_on: '2026-11-20'
+verdict: no-edge
+verdict_text: 0 of 10 confirmed; Holm-adjusted together with 10 earlier tests, 20 in all.
+metrics:
+- label: Hypotheses tested
+  value: '10'
+  note: top 10 of the search
+- label: Confirmed
+  value: '0'
+- label: Earlier tests paid
+  value: '10'
+- label: Adjusted together
+  value: '20'
+  note: Holm over every second-half test
+- label: Control seeds
+  value: 1,000
+- label: Window
+  value: 2016-01-07 to 2026-11-17
+  note: 2,689 days
+tags:
+- regime
+- confirmatory
+- macro
+tests:
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.08008500430051024
+  p_value: 0.999000999000999
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.08008500430051024
+  n: 496
+  cost: 0.0
+  trades: false
+  name: sma in brent_change_20 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.127258615625146
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.127258615625146
+  n: 524
+  cost: 0.0
+  trades: false
+  name: sma in usdinr_change_20 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.0024961655076004563
+  p_value: 0.5084915084915085
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.0024961655076004563
+  n: 686
+  cost: 0.0
+  trades: false
+  name: sma in yield_curve_10y_2y high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.17754362818812341
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.17754362818812341
+  n: 478
+  cost: 0.0
+  trades: false
+  name: sma in us10y_change_20 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.01714273558193463
+  p_value: 0.6733266733266733
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.01714273558193463
+  n: 411
+  cost: 0.0
+  trades: false
+  name: sma in usd_broad_change_60 mid
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.32675233032464135
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.32675233032464135
+  n: 478
+  cost: 0.0
+  trades: false
+  name: trend_200 in us10y_change_20 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.15439728411761297
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.15439728411761297
+  n: 524
+  cost: 0.0
+  trades: false
+  name: trend_200 in usdinr_change_20 high
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.2002539221552539
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.2002539221552539
+  n: 496
+  cost: 0.0
+  trades: false
+  name: trend_200 in brent_change_20 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.17642740231779047
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.17642740231779047
+  n: 496
+  cost: 0.0
+  trades: false
+  name: momentum in brent_change_20 low
+- statistic: excess over the controls' median
+  unit: fraction
+  effect: -0.21994917320537832
+  p_value: 1.0
+  p_adjusted: 1.0
+  batch_size: 20
+  second_half: -0.21994917320537832
+  n: 642
+  cost: 0.0
+  trades: false
+  name: sma in usd_broad_change_60 high
+tables:
+  Selection:
+    columns:
+    - Arm
+    - Feature
+    - Label
+    - First-half place
+    - First-half excess
+    - Days
+    - Episodes
+    rows:
+    - - sma
+      - brent_change_20
+      - low
+      - 100.0%
+      - 32.7%
+      - '392'
+      - '22'
+    - - sma
+      - usdinr_change_20
+      - high
+      - 100.0%
+      - 29.0%
+      - '382'
+      - '18'
+    - - sma
+      - yield_curve_10y_2y
+      - high
+      - 100.0%
+      - 23.7%
+      - '359'
+      - '6'
+    - - sma
+      - us10y_change_20
+      - low
+      - 100.0%
+      - 21.1%
+      - '422'
+      - '19'
+    - - sma
+      - usd_broad_change_60
+      - mid
+      - 100.0%
+      - 19.1%
+      - '356'
+      - '27'
+    - - trend_200
+      - us10y_change_20
+      - low
+      - 100.0%
+      - 18.2%
+      - '422'
+      - '19'
+    - - trend_200
+      - usdinr_change_20
+      - high
+      - 100.0%
+      - 9.8%
+      - '382'
+      - '18'
+    - - trend_200
+      - brent_change_20
+      - low
+      - 99.8%
+      - 13.9%
+      - '392'
+      - '22'
+    - - momentum
+      - brent_change_20
+      - low
+      - 95.6%
+      - 8.3%
+      - '392'
+      - '22'
+    - - sma
+      - usd_broad_change_60
+      - high
+      - 89.0%
+      - 5.2%
+      - '330'
+      - '9'
+  Confirmation:
+    columns:
+    - Arm
+    - Feature
+    - Label
+    - Days
+    - Episodes
+    - Return
+    - Excess
+    - p
+    - Adjusted p
+    - Consistency
+    - Reading
+    rows:
+    - - sma
+      - brent_change_20
+      - low
+      - '496'
+      - '29'
+      - 51.7%
+      - -8.0%
+      - '0.9990'
+      - '1.0000'
+      - 37.9%
+      - not confirmed
+    - - sma
+      - usdinr_change_20
+      - high
+      - '524'
+      - '30'
+      - 15.4%
+      - -12.7%
+      - '1.0000'
+      - '1.0000'
+      - 46.7%
+      - not confirmed
+    - - sma
+      - yield_curve_10y_2y
+      - high
+      - '686'
+      - '8'
+      - 58.4%
+      - -0.2%
+      - '0.5085'
+      - '1.0000'
+      - 62.5%
+      - not confirmed
+    - - sma
+      - us10y_change_20
+      - low
+      - '478'
+      - '26'
+      - 54.0%
+      - -17.8%
+      - '1.0000'
+      - '1.0000'
+      - 42.3%
+      - not confirmed
+    - - sma
+      - usd_broad_change_60
+      - mid
+      - '411'
+      - '31'
+      - 16.0%
+      - -1.7%
+      - '0.6733'
+      - '1.0000'
+      - 48.4%
+      - not confirmed
+    - - trend_200
+      - us10y_change_20
+      - low
+      - '478'
+      - '26'
+      - 39.1%
+      - -32.7%
+      - '1.0000'
+      - '1.0000'
+      - 38.5%
+      - not confirmed
+    - - trend_200
+      - usdinr_change_20
+      - high
+      - '524'
+      - '30'
+      - 12.7%
+      - -15.4%
+      - '1.0000'
+      - '1.0000'
+      - 43.3%
+      - not confirmed
+    - - trend_200
+      - brent_change_20
+      - low
+      - '496'
+      - '29'
+      - 39.7%
+      - -20.0%
+      - '1.0000'
+      - '1.0000'
+      - 37.9%
+      - not confirmed
+    - - momentum
+      - brent_change_20
+      - low
+      - '496'
+      - '29'
+      - 42.1%
+      - -17.6%
+      - '1.0000'
+      - '1.0000'
+      - 48.3%
+      - not confirmed
+    - - sma
+      - usd_broad_change_60
+      - high
+      - '642'
+      - '20'
+      - 42.1%
+      - -22.0%
+      - '1.0000'
+      - '1.0000'
+      - 45.0%
+      - not confirmed
+notes:
+- Every test made on the second half is in the spent-tests register; this run's cells are added in the
+  same transaction.
+provenance:
+  code_hash: d5b781f4a4a12ed4fba842945398a6e408aeecdfd17bb4e33a5d61f8c2e4130c
+  data_hash: a6987112168b67d0cc3304bc6af79c1e2a9a966f0a1a9dfea417649f83bc81e4
+  first_day: '2016-01-07'
+  last_day: '2026-11-17'
+  registered_hash: 05f7e701a831e1fcad23cfdf82d68aa66ad5f20c5085a79cf2a987cbd05dd104

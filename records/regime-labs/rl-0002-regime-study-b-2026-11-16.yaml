@@ -1,0 +1,27 @@
+format: 1
+slug: rl-0002-regime-study-b-2026-11-16
+title: 'RL-0002: Study B: a regime selector'
+family: regime-labs
+question: Does choosing the strategy by regime beat choosing it without regimes?
+method:
+- The first 756 trading days are burn-in; on each day the selector scores each arm on earlier days in
+  today's state.
+- Gate 1 ignores switching costs; gate 2 charges 0.25% of capital per switch.
+data: Stored arm and control streams from 2016-01-07 to 2026-11-13 (2,000 control seeds).
+ran_on: '2026-11-16'
+verdict: no-edge
+verdict_text: The selector did NOT pass both gates. Evaluation from 2019-01-30 (1,930 days after a 756-day
+  burn-in); 313 switches (the comparator made 77).
+metrics:
+- label: Passed both gates
+  value: 'no'
+- label: Evaluation days
+  value: 1,930
+- label: Switches
+  value: '313'
+- label: Control seeds
+  value: 2,000
+tags:
+- regime
+- study-b
+- confirmatory

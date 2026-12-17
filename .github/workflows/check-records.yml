@@ -21,7 +21,7 @@ jobs:
           files=(records/*/*.yaml)
           if [ ${#files[@]} -eq 0 ]; then echo "No records yet."; exit 0; fi
           check-jsonschema --schemafile schema/experiment-record.schema.json "${files[@]}"
-      - name: Every record filed under its family and slug, at format 1
+      - name: Every record filed under its family and slug, at format 1 or 2
         shell: python
         run: |
           import sys
@@ -34,7 +34,12 @@ jobs:
               where = f"{record.get('family')}/{record.get('slug')}"
               if f"{path.parent.name}/{path.stem}" != where:
                   bad.append(f"{path} is filed at {path.parent.name}/{path.stem} but is {where}")
-              if record.get("format") != 1:
+              if record.get("format") not in (1, 2):
                   bad.append(f"{path} has format {record.get('format')}")
+              if record.get("format") == 2 and (record.get("tests") or record.get("test")):
+                  if not record.get("tests") or record.get("test") is not None:
+                      bad.append(f"{path} has format 2 without a tests list or with a single test")
+              if record.get("format") == 1 and record.get("tests"):
+                  bad.append(f"{path} has format 1 with a tests list")
           print("\n".join(bad) or f"{len(files)} records filed correctly.")
           sys.exit(1 if bad else 0)

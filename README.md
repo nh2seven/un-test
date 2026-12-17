@@ -28,7 +28,16 @@ Every record has these fields. The full reference is in [docs/architecture/platf
 | `metrics`                 | Two to six headline figures, each a `label`, a `value` and sometimes a `note`. Values are text, written as they were reported                |
 | `tags`                    | Topic words                                                                                                                                  |
 
-A pre-registered experiment (a "recipe") adds these four fields:
+A pre-registered experiment (a "recipe") adds these four fields (format 1):
+
+| Field        | Meaning                                                                                                                                                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `test`       | The one primary test it is judged on (below). Absent when the data could not support the test                                                                                                                                                                            |
+| `tables`     | Named tables of the figures behind the metrics: `columns`, and `rows` of text or numbers                                                                                                                                                                                 |
+| `notes`      | What the run noted, one sentence each                                                                                                                                                                                                                                   |
+| `provenance` | `code_hash` (SHA-256 over the experiment's code and everything it imports), `data_hash` (over the data it read), `first_day` and `last_day` of that data, `registered_hash` (SHA-256 of the rule text as fixed before the run), and `libraries` (each library's version) |
+
+A **format 2** record tests several named cases in one experiment: it keeps `tables`, `notes` and `provenance`, and has a non-empty `tests` list in place of `test`. Each case carries the primary-test fields below plus a `name`; the record's verdict is `edge` when every case passed, `mixed` when some did and `no-edge` when none did.
 
 | Field        | Meaning                                                                                                                                                                                                                                                                  |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -83,6 +92,7 @@ The verdict follows from those fields:
 | `cross-asset-and-macro-signals` | Whether the rupee, crude, US yields, gold or volume predict the Nifty 50 ETF                     |
 | `cross-section-rules`           | Rules for choosing among ETFs, against the same number chosen at random                          |
 | `volatility-forecast`           | Whether features from intraday candles improve a 21-day volatility forecast                      |
+| `regime-labs`                   | Strategies and features by market regime, numbered experiment sweeps and hypothesis families      |
 
 ## Checking the records
 
